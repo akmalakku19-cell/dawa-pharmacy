@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- DAWA Pharmacy & Cosmetics APP_VERSION:9 -->
+<!-- DAWA Pharmacy & Cosmetics APP_VERSION:10 -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#064e3b"><title>DAWA Pharmacy & Cosmetics</title>
@@ -20,13 +20,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0b6b4a;outline-offset
 .iconbtn{width:36px;height:36px;box-shadow:0 2px 10px rgba(60,80,50,.07);border-radius:50%;background:#fff;border:1px solid #d8ecdf;display:grid;place-items:center;position:relative;color:#064e3b;flex:0 0 auto}
 .iconbtn svg{width:17px;height:17px}.badge{position:absolute;top:-5px;right:-5px;background:#c0392b;color:#fff;border-radius:99px;min-width:19px;height:19px;font-size:11px;display:grid;place-items:center;padding:0 4px;font-weight:800}
 .stepPill{background:#dff2e5;color:#315f4e;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;white-space:nowrap}
-.heroWrap{display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:9px;scrollbar-width:none;scroll-padding:0 14px;margin:0 -11px;padding:0 14px}
+.heroWrap{display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;scroll-snap-type:x mandatory;gap:9px;scrollbar-width:none;scroll-padding:0 14px;margin:0 -11px;padding:0 14px}
 .heroWrap::-webkit-scrollbar{display:none}
-.hero{flex:0 0 calc(100% - 13px);min-width:0;height:148px;scroll-snap-align:start;background:linear-gradient(150deg,#043d2e,#064e3b 58%,#0a5c42);color:#fff;border-radius:16px;padding:12px;box-shadow:0 8px 20px #064e3b2b;display:flex;flex-direction:column}
+.hero{flex:0 0 calc(100% - 13px);min-width:0;height:204px;scroll-snap-align:start;scroll-snap-stop:always;background:linear-gradient(150deg,#043d2e,#064e3b 58%,#0a5c42);color:#fff;border-radius:16px;padding:12px;overflow:hidden;box-shadow:0 8px 20px #064e3b2b;display:flex;flex-direction:column}
 .heroTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .hero small{color:#f0d48a;font-weight:800;font-size:11.5px}
 .onTrack{background:#ffffff26;color:#eafff2;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;white-space:nowrap}
-.hero .big{font-family:Georgia,'Times New Roman',serif;font-size:27px;font-weight:700;margin:5px 0 8px;line-height:1.1;letter-spacing:-.5px}
+.hero .big{font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:700;margin:auto 0 10px;line-height:1.1;letter-spacing:-.5px}
 .heroGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .heroGrid{margin-top:auto;padding-top:9px;border-top:1px solid rgba(255,255,255,.18)}.heroGrid span{display:block;font-size:10.5px;color:#cdeedd;margin-bottom:2px}.heroGrid b{font-size:13px;white-space:nowrap}.heroGrid .gold{color:#f0d48a}
 .hero.white{background:#fff;color:#12352a;border:1px solid #d8ecdf;box-shadow:0 2px 10px rgba(60,80,50,.07);padding:10px 11px}
@@ -62,22 +62,22 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0b6b4a;outline-offset
 .empty{background:#fff;border:1px dashed #b9d8c5;border-radius:13px;padding:12px;font-size:12.5px;text-align:center;color:#648173}
 .barsWrap{position:relative;margin-top:4px}.avgLine{position:absolute;left:0;right:0;border-top:2px dashed #d9ae3f;z-index:2;pointer-events:none}
 .avgLine span{position:absolute;right:0;top:-15px;font-size:9.5px;color:#a07c1e;font-weight:800}
-.bars{display:flex;align-items:end;gap:4px;height:72px;padding-top:12px}
+.bars{display:flex;align-items:end;gap:4px;height:118px;padding-top:12px}
 .barCol{flex:1;text-align:center;font-size:11px;color:#718a7e;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .bar{width:64%;max-width:34px;border-radius:7px;background:#a9dcc0;min-height:6px;margin-bottom:6px}
 .bar.today{background:#e3b93e}.bar.max{background:#064e3b}
 .calHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
-.calHead h3{font-family:Georgia,serif;color:#064e3b;font-size:13px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.calHead button{color:#064e3b;font-size:17px;font-weight:800;padding:2px 6px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;flex:1;margin-top:3px}
-.cal div{text-align:center;font-size:8.5px;font-weight:800;color:#8aa79a;padding:2px 1px;border-radius:7px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.cal b{display:block;font-size:10.5px;line-height:1.15;color:#12352a}.cal .head{color:#718a7e;font-size:9.5px;font-weight:800;aspect-ratio:auto}
-.cal .today{background:#064e3b;outline:2px solid #d9ae3f;outline-offset:1px}.cal .today b{color:#fff}.cal .today span{color:#f0d48a}
+.calHead h3{font-family:Georgia,serif;color:#064e3b;font-size:13px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.calHead button{color:#064e3b;font-size:16px;font-weight:800;padding:0 6px;line-height:1.2}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;gap:3px;flex:1;min-height:0;margin-top:3px}
+.cal div{text-align:center;font-size:8px;font-weight:800;color:#8aa79a;padding:1px;border-radius:7px;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cal b{display:block;font-size:10.5px;line-height:1.1;color:#12352a}.cal span{display:block;line-height:1.1;white-space:nowrap}.cal .head{color:#718a7e;font-size:9.5px;font-weight:800;aspect-ratio:auto}
+.cal .today{background:#064e3b;outline:2px solid #d9ae3f;outline-offset:-2px}.cal .today b{color:#fff}.cal .today span{color:#f0d48a}
 .cal .due{background:#fdf0d5}
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);width:min(430px,calc(100% - 18px));height:52px;background:#fff;border:1px solid #d8ecdf;border-radius:999px;display:flex;align-items:center;padding:5px;box-shadow:0 8px 26px rgba(60,80,50,.16);z-index:30}
 .nav button{flex:1;height:42px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#718a7e;font-size:10.5px;font-weight:600;padding:0;min-width:0}
 .nav button .nic{display:grid;place-items:center}.nav button .nic svg{width:19px;height:19px}
 .nav button.on{background:#dff2e5;color:#064e3b;font-weight:800}
-.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;margin:0;transform:translateY(-13px);background:radial-gradient(circle at 35% 30%,#1f7a45,#14532d 58%,#0b3d24);color:#fff;font-size:24px;font-weight:600;border:2px solid #d9ae3f;box-shadow:0 0 0 2px rgba(217,174,63,.28),0 0 18px rgba(217,174,63,.42),0 10px 24px rgba(11,61,36,.38);display:grid;place-items:center;padding:0!important}
+.nav .plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;margin:0;transform:translateY(-13px);background:radial-gradient(circle at 35% 30%,#1f7a45,#14532d 58%,#0b3d24);color:#fff;font-size:24px;font-weight:600;border:2px solid #d9ae3f;box-shadow:0 0 0 2px rgba(217,174,63,.28),0 0 18px rgba(217,174,63,.42),0 10px 24px rgba(11,61,36,.38);display:grid;place-items:center;padding:0!important}
 .sheetBg{position:fixed;inset:0;background:#03291d99;z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:#f7fcf8;width:min(520px,100%);max-height:92dvh;overflow-y:auto;border-radius:19px 19px 0 0;padding:0 12px calc(env(safe-area-inset-bottom) + 16px)}
 .sheetHead{position:sticky;top:0;background:#f7fcf8;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 6px;margin-bottom:4px}
@@ -116,7 +116,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0b6b4a;outline-offset
 .loginCard{width:100%}
 .who{text-align:center;margin:6px 0 10px}.who h2{font-family:Georgia,serif;font-size:20px;color:#064e3b;margin:0}
 .who p{color:#718a7e;font-size:12.5px;margin:5px 0 0}
-.roleSwipe{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 14px;margin:0 -11px;padding:2px 14px 6px}
+.roleSwipe{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 14px;margin:0 -11px;padding:2px 14px 6px}
 .roleSwipe::-webkit-scrollbar{display:none}
 .roleCard{min-width:82%;scroll-snap-align:center;border-radius:16px;padding:14px 12px;text-align:center;background:#eef4ff;border:1.5px solid #dbe7fb;color:#12352a}
 .roleCard.on{background:linear-gradient(160deg,#064e3b,#043d2e);border-color:#d9ae3f;color:#fff;box-shadow:0 16px 34px #064e3b38}
@@ -156,7 +156,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0b6b4a;outline-offset
 @media(max-width:360px){.brand h1{font-size:18px}.hero .big{font-size:25px}.card .amt{font-size:15px}.cat{font-size:10px;padding:7px 1px 6px}}
 </style></head><body><div id="root"></div>
 <script>
-const APP_VERSION=9,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
+const APP_VERSION=10,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN'),today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -241,7 +241,7 @@ ${openingCard()}
 
 function barsView(){let days=[...Array(7)].map((_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);let ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return{ds,label:d.toLocaleDateString('en-IN',{weekday:'narrow'}),v:state.entries.filter(e=>e.date===ds&&e.kind==='income').reduce((a,e)=>a+e.total,0)}});
 let max=Math.max(...days.map(d=>d.v),1),avg=days.reduce((a,d)=>a+d.v,0)/7;
-return `<div class="barsWrap"><div class="avgLine" style="bottom:${22+Math.min(46,avg/max*46)}px"><span>avg</span></div><div class="bars">${days.map((d,i)=>`<div class="barCol"><div class="bar ${i===6?'today':d.v===max&&d.v?'max':''}" style="height:${Math.max(6,d.v/max*46)}px" onclick="dayView('${d.ds}')"></div>${d.label}</div>`).join('')}</div></div>`}
+return `<div class="barsWrap"><div class="avgLine" style="bottom:${22+Math.min(86,avg/max*86)}px"><span>avg</span></div><div class="bars">${days.map((d,i)=>`<div class="barCol"><div class="bar ${i===6?'today':d.v===max&&d.v?'max':''}" style="height:${Math.max(6,d.v/max*86)}px" onclick="dayView('${d.ds}')"></div>${d.label}</div>`).join('')}</div></div>`}
 
 function shiftCal(n){let [y,m]=calMonth.split('-').map(Number),d=new Date(y,m-1+n,1);calMonth=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');heroPage=2;render()}
 function calendarView(m){let [y,mo]=m.split('-').map(Number),first=new Date(y,mo-1,1),days=new Date(y,mo,0).getDate(),cells=['M','T','W','T','F','S','S'].map(x=>`<div class="head">${x}</div>`);
@@ -459,7 +459,7 @@ function exportData(){download('dawa-pharmacy-backup.json',JSON.stringify(state,
 function importData(input){let f=input.files[0];if(!f)return;f.text().then(t=>{let s=JSON.parse(t);if(!Array.isArray(s.users)||!Array.isArray(s.entries))throw 0;if(!confirm('Replace the current data with this backup?'))return;state=Object.assign(defaults(),s);if(!me())clearSession();authMode=state.users.length?'login':'role';save();render();toast('Backup imported ✓')}).catch(()=>toast('This backup file is not valid.'))}
 function downloadReport(){let rows=[['Date','Type','Category','Party','Cash','UPI','Total','Status'],...monthEntries(reportMonth).map(e=>[e.date,e.type,e.category||'',e.party||'',e.cash,e.upi,e.total,e.status])];
 download(`dawa-report-${reportMonth}.csv`,rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv')}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=9').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=10').catch(()=>{});
 
 /* Google Drive Auto Sync (same pattern as Expenses Tracker) */
 const DRIVE_FILE='dawa-pharmacy.json',CLIENT_ID='79823977509-rs1ch1o0stghjrlhf73nnto3s4muk7s4.apps.googleusercontent.com';
