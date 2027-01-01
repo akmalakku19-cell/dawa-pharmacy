@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- DAWA Pharmacy & Cosmetics APP_VERSION:13 -->
+<!-- DAWA Pharmacy & Cosmetics APP_VERSION:14 -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#064e3b"><title>DAWA Pharmacy & Cosmetics</title>
@@ -36,7 +36,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0b6b4a;outline-offset
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .card{background:#fff;border:1px solid #d8ecdf;border-radius:13px;padding:10px;box-shadow:0 2px 10px rgba(60,80,50,.07)}
 .cardHead{display:flex;align-items:center;gap:8px}.cardHead .tile{width:30px;height:30px;border-radius:9px}.cardHead .tile svg{width:17px;height:17px}.cardHead small{color:#12352a;font-weight:800;font-size:11.5px;line-height:1.25}
-.card .amt{font-size:16px;font-weight:900;margin-top:5px;color:#12352a}.card .sub{font-size:11px;color:#718a7e;margin-top:3px;line-height:1.4}
+.card .amt{font-size:16px;font-weight:900;margin-top:5px;color:#12352a}.tallyCard{text-align:left;width:100%}.tallyCard .chev{margin-left:auto;color:#0b6b4a;font-weight:900}.tallyRow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 2px;border-bottom:1px solid #e4f0e8}.tallyRow:last-child{border-bottom:0}.tallyRow span{flex:1;color:#315f4e;font-size:12.5px;font-weight:700}.tallyRow b{color:#12352a;font-size:13px;white-space:nowrap}.card .sub{font-size:11px;color:#718a7e;margin-top:3px;line-height:1.4}
 .secHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px}
 .secHead h2{font-size:16px;margin:0;color:#12352a;white-space:nowrap}
 .pillbtn{background:#064e3b;color:#fff;border-radius:99px;min-height:30px;padding:4px 12px;font-weight:800;font-size:11.5px}
@@ -156,7 +156,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0b6b4a;outline-offset
 @media(max-width:360px){.brand h1{font-size:18px}.hero .big{font-size:25px}.card .amt{font-size:15px}.cat{font-size:10px;padding:7px 1px 6px}}
 </style></head><body><div id="root"></div>
 <script>
-const APP_VERSION=13,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
+const APP_VERSION=14,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN'),today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -197,8 +197,20 @@ function audit(action,detail){state.audit.unshift({id:uid(),at:new Date().toISOS
 function monthEntries(m){return state.entries.filter(e=>e.date.startsWith(m))}
 function totals(list){let inc=list.filter(e=>e.kind==='income').reduce((a,e)=>a+e.total,0),exp=list.filter(e=>e.kind==='expense').reduce((a,e)=>a+e.total,0);return{inc,exp,profit:inc-exp}}
 function opening(){return Object.assign({date:'',cash:0,upi:0,salesCredit:0,purchaseCredit:0,salesSettledCash:0,salesSettledUpi:0,purchaseSettledCash:0,purchaseSettledUpi:0,note:''},state.opening||{})}
-function credit(kind){let o=opening();return Math.max(0,(kind==='sales'?(+o.salesCredit||0)-(+o.salesSettledCash||0)-(+o.salesSettledUpi||0):(+o.purchaseCredit||0)-(+o.purchaseSettledCash||0)-(+o.purchaseSettledUpi||0)))+state.entries.filter(e=>e.type===(kind==='sales'?'salesCredit':'purchaseCredit')&&e.status==='pending').reduce((a,e)=>a+(e.total-(e.settledTotal||0)),0)}
+function credit(kind){let o=opening();return Math.max(0,(kind==='sales'?(+o.salesCredit||0)-(+o.salesSettledCash||0)-(+o.salesSettledUpi||0):(+o.purchaseCredit||0)-(+o.purchaseSettledCash||0)-(+o.purchaseSettledUpi||0)))+state.entries.filter(e=>e.type===(kind==='sales'?'salesCredit':'purchaseCredit')&&e.status==='pending').reduce((a,e)=>a+Math.max(0,e.total-(e.settledTotal||0)),0)}
 function balances(){let o=opening(),cash=(+o.cash||0)+(+o.salesSettledCash||0)-(+o.purchaseSettledCash||0),upi=(+o.upi||0)+(+o.salesSettledUpi||0)-(+o.purchaseSettledUpi||0);state.entries.forEach(e=>{let s=e.kind==='income'?1:-1;cash+=s*(e.cash||0);upi+=s*(e.upi||0);cash+=s*(e.settledCash||0);upi+=s*(e.settledUpi||0)});return{cash,upi}}
+function tally(){let o=opening(),sum=fn=>state.entries.reduce((a,e)=>a+fn(e),0);
+let received={cash:(+o.salesSettledCash||0)+sum(e=>e.kind==='income'?(+e.cash||0)+(+e.settledCash||0):0),upi:(+o.salesSettledUpi||0)+sum(e=>e.kind==='income'?(+e.upi||0)+(+e.settledUpi||0):0)};
+let paid={cash:(+o.purchaseSettledCash||0)+sum(e=>e.kind==='expense'?(+e.cash||0)+(+e.settledCash||0):0),upi:(+o.purchaseSettledUpi||0)+sum(e=>e.kind==='expense'?(+e.upi||0)+(+e.settledUpi||0):0)};
+let creditTally=(type,gross,openingSettled,pending)=>({opening:gross,openingSettled,added:sum(e=>e.type===type?+e.total||0:0),settled:sum(e=>e.type===type?+e.settledTotal||0:0),pending});
+return{opening:o,balance:balances(),received,paid,
+salesCredit:creditTally('salesCredit',+o.salesCredit||0,(+o.salesSettledCash||0)+(+o.salesSettledUpi||0),credit('sales')),
+purchaseCredit:creditTally('purchaseCredit',+o.purchaseCredit||0,(+o.purchaseSettledCash||0)+(+o.purchaseSettledUpi||0),credit('purchase'))}}
+function tallyRow(label,value,sign=''){return `<div class="tallyRow"><span>${label}</span><b>${sign}${money(Math.abs(value))}</b></div>`}
+function tallyView(kind){let t=tally(),o=t.opening,title='',rows='',totalLabel='',total=0;
+if(kind==='cash'||kind==='upi'){let label=kind==='cash'?'Cash':'UPI';title=label+' Balance Tally';rows=tallyRow('Opening '+label,o[kind])+tallyRow('Sales received',t.received[kind],'+ ')+tallyRow('Purchase paid',t.paid[kind],'− ');totalLabel=label+' Balance';total=t.balance[kind]}
+else{let c=kind==='sales'?t.salesCredit:t.purchaseCredit,label=kind==='sales'?'Sales Credit':'Purchase Credit';title=label+' Tally';rows=tallyRow('Opening '+label,c.opening)+tallyRow('Opening settled',c.openingSettled,'− ')+tallyRow(label+' added',c.added,'+ ')+tallyRow('Settled',c.settled,'− ');totalLabel=label+' Pending';total=c.pending}
+sheet(`<div class="sheetHead"><h2>${title}</h2><button class="x" onclick="closeSheet()">×</button></div><div class="txList">${rows}</div><div class="totalStrip">${totalLabel} <b>${money(total)}</b></div><p style="color:#648173;font-size:12.5px;line-height:1.55">Opening is kept separate. Income and Expense entries update this tally automatically. A credit settlement moves money into Cash/UPI and is not counted again as Income or Expense.</p>`)}
 function entryMeta(e){if(e.type==='sales')return['Sales','receipt','g1','Received'];if(e.type==='salesCredit')return['Sales Credit','clock','g2',e.status==='pending'?'Pending':'Settled'];if(e.type==='purchase')return['Purchase','bag','g3','Paid'];return['Purchase Credit','clock','g2',e.status==='pending'?'Payable':'Settled']}
 function txRow(e){let m=entryMeta(e),cat=e.category?' • '+e.category:'',party=e.party?e.party+(e.due?' • Due '+fmtDate(e.due):''):'',split=e.total&&!e.type.includes('Credit')?'Cash + UPI':m[3];
 let sub=e.note||party||split,amtCls=e.type.includes('Credit')?'creditAmt':e.kind==='income'?'pos':'neg';
@@ -227,15 +239,15 @@ let unseen=state.requests.find(r=>r.byId===u.id&&r.status!=='pending'&&!r.seenBy
 
 function go(t){tab=t;render();scrollTo(0,0)}
 function homeView(){let m=today().slice(0,7),t=totals(monthEntries(m)),b=balances(),todaySales=state.entries.filter(e=>e.date===today()&&e.kind==='income').reduce((a,e)=>a+e.total,0),avgSale=t.inc/Math.max(1,+today().slice(8,10));
-let creditCard=(label,ic,cls,val)=>`<div class="card"><div class="cardHead">${tile(ic,cls)}<small>${label}</small></div><div class="amt">${money(val)}</div></div>`;
+let creditCard=(label,ic,cls,val,key)=>`<button class="card tallyCard" onclick="tallyView('${key}')"><div class="cardHead">${tile(ic,cls)}<small>${label}</small><span class="chev">›</span></div><div class="amt">${money(val)}</div></button>`;
 return `${syncChip()}<section class="heroWrap" id="heroWrap">
 <div class="hero"><div class="heroTop"><small>Today sales • All counters</small><span class="onTrack">On track</span></div><div class="big">${money(todaySales)}</div>
 <div class="heroGrid"><div><span>Income</span><b>${shortMoney(t.inc)}</b></div><div><span>Expense</span><b>${shortMoney(t.exp)}</b></div><div><span>Avg sale</span><b class="gold">${shortMoney(avgSale)}</b></div></div></div>
 <div class="hero white"><div class="heroTop"><small>Daily sales • Last 7 days</small><span class="avgPill">Avg ${shortMoney(state.entries.filter(e=>e.kind==='income'&&e.date>=new Date(Date.now()-6*864e5).toISOString().slice(0,10)).reduce((a,e)=>a+e.total,0)/7)}</span></div><div class="widgetToday">Today ${money(todaySales)}</div>${barsView()}</div>
 <div class="hero white">${calendarView(calMonth)}</div></section>
 <div class="dots"><i class="on"></i><i></i><i></i></div>
-<div class="grid2">${creditCard('Sales Credit','clock','g2',credit('sales'))}${creditCard('Purchase Credit','bag','g3',credit('purchase'))}
-${creditCard('Cash Balance','cash','g6',b.cash)}${creditCard('UPI Balance','upi','g4',b.upi)}</div>
+<div class="grid2">${creditCard('Sales Credit','clock','g2',credit('sales'),'sales')}${creditCard('Purchase Credit','bag','g3',credit('purchase'),'purchase')}
+${creditCard('Cash Balance','cash','g6',b.cash,'cash')}${creditCard('UPI Balance','upi','g4',b.upi,'upi')}</div>
 ${openingCard()}
 <div class="secHead"><h2>Transactions</h2><button class="pillbtn ghost" onclick="filter='all';go('ledger')">See all</button></div>${grouped(state.entries.slice().sort((a,b)=>b.createdAt-a.createdAt).slice(0,12))}`}
 
@@ -264,7 +276,7 @@ return `<div class="secHead"><h2>Reports</h2><button class="pillbtn" onclick="do
 <div class="card"><small>Purchase Credit Pending</small><div class="amt">${money(credit('purchase'))}</div></div><div class="card"><small>Entries</small><div class="amt">${list.length}</div></div>
 <div class="card"><small>Opening Balance</small><div class="amt">${money((+opening().cash||0)+(+opening().upi||0))}</div><div class="sub">Cash ${money(opening().cash)} • UPI ${money(opening().upi)}${opening().date?' • '+fmtDate(opening().date):''}</div></div>
 <div class="card"><small>Opening Credit</small><div class="amt">${money((+opening().salesCredit||0)+(+opening().purchaseCredit||0))}</div><div class="sub">Sales Credit pending ${money(Math.max(0,(+opening().salesCredit||0)-(+opening().salesSettledCash||0)-(+opening().salesSettledUpi||0)))} • Purchase Credit pending ${money(Math.max(0,(+opening().purchaseCredit||0)-(+opening().purchaseSettledCash||0)-(+opening().purchaseSettledUpi||0)))}</div></div></div>
-<div class="secHead"><h2>Expense Categories</h2></div><div class="txList">${cats.map(([n,v],i)=>`<div class="tx exp">${tile(state.categories[i].icon,state.categories[i].cls)}<span class="txMain"><b>${esc(n)}</b><span>${reportMonth}</span></span><span class="txAmt">${money(v)}</span></div>`).join('')}</div>`}
+<div class="secHead"><h2>Balance Tally</h2></div><p style="color:#648173;font-size:12px;margin:-2px 0 7px">Current tally • Opening + all entries. Tap a row for the breakup.</p><div class="txList">${[['Cash Balance','cash',balances().cash],['UPI Balance','upi',balances().upi],['Sales Credit Pending','sales',credit('sales')],['Purchase Credit Pending','purchase',credit('purchase')]].map(x=>`<button class="tallyRow" onclick="tallyView('${x[1]}')"><span>${x[0]}</span><b>${money(x[2])} ›</b></button>`).join('')}</div><div class="secHead"><h2>Expense Categories</h2></div><div class="txList">${cats.map(([n,v],i)=>`<div class="tx exp">${tile(state.categories[i].icon,state.categories[i].cls)}<span class="txMain"><b>${esc(n)}</b><span>${reportMonth}</span></span><span class="txAmt">${money(v)}</span></div>`).join('')}</div>`}
 function usersView(){let u=me();if(!isAdmin())return `<div class="card"><small>Partner Profile</small><div class="amt">${esc(u.name)}</div><div class="sub">Reports only access${u.restricted?` • Restricted by ${esc(u.restrictedBy||'Admin')}`:''}</div></div>
 <div class="secHead"><h2>My Entry Requests</h2></div>${state.requests.filter(r=>r.byId===u.id).map(reqRow).join('')||'<div class="empty">No requests yet.</div>'}`;
 return `<div class="secHead"><h2>Users & Access</h2><button class="pillbtn" onclick="openUserForm()">+ Invite</button></div>
@@ -279,7 +291,7 @@ return `<button class="openingCard" onclick="${isAdmin()?'openOpeningForm()':'op
 function openingView(){let o=opening();sheet(`<div class="sheetHead"><h2>Opening Balance</h2><button class="x" onclick="closeSheet()">×</button></div><div class="card"><small>${o.date?fmtDate(o.date):'Opening'}</small><div class="amt">${money((+o.cash||0)+(+o.upi||0))}</div><div class="sub">Cash ${money(o.cash)} • UPI ${money(o.upi)}<br>Sales Credit pending ${money(Math.max(0,(+o.salesCredit||0)-(+o.salesSettledCash||0)-(+o.salesSettledUpi||0)))} • Purchase Credit pending ${money(Math.max(0,(+o.purchaseCredit||0)-(+o.purchaseSettledCash||0)-(+o.purchaseSettledUpi||0)))}</div></div>`)}
 function openOpeningForm(){if(!isAdmin())return openingView();let o=opening();
 sheet(`<div class="sheetHead"><h2>Opening Balance</h2><button class="x" onclick="closeSheet()">×</button></div>
-<p style="color:#648173;font-size:13px;margin:0">For an existing business, add the balance available when starting the app. This is not counted in Income, Expense, or Profit. It is included only in Cash, UPI, and pending credit balances.</p>
+<p style="color:#648173;font-size:13px;margin:0">For an existing business, add the balance available when starting the app. This is not counted in Income, Expense, or Profit. It is included only in Cash, UPI, and pending credit balances. Do not include entries already added in the app in these opening amounts.</p>
 <div class="label">Opening Date</div><input id="oDate" type="date" value="${o.date||today()}">
 <div class="label">Opening Cash + UPI</div><div class="split"><div><small>Cash</small><input id="oCash" type="number" inputmode="decimal" min="0" value="${o.cash||''}" placeholder="₹ Cash" oninput="updOpeningTotal()"></div><div class="plusSign">+</div><div><small>UPI</small><input id="oUpi" type="number" inputmode="decimal" min="0" value="${o.upi||''}" placeholder="₹ UPI" oninput="updOpeningTotal()"></div></div>
 <div class="totalStrip" id="openingTotal"></div>
@@ -339,9 +351,11 @@ document.addEventListener('input',e=>{if(e.target.id==='creditAmt')updTotal()});
 function collectForm(){form.date=$('#date').value||today();form.note=$('#note').value.trim();
 if(form.type.includes('Credit')){form.party=$('#party').value.trim();form.due=$('#due').value;form.total=+$('#creditAmt').value||0;form.cash=0;form.upi=0}
 else{form.cash=+$('#cash').value||0;form.upi=+$('#upi').value||0;form.total=form.cash+form.upi}return form}
-function saveEntry(){collectForm();if(form.total<=0)return toast('Please enter an amount.');if(form.type.includes('Credit')&&!form.party)return toast(form.kind==='income'?'Customer name is required.':'Supplier name is required.');
+function saveEntry(){collectForm();if(form.total<=0)return toast('Please enter an amount.');if((+form.cash||0)<0||(+form.upi||0)<0)return toast('Cash and UPI cannot be negative.');if(form.type.includes('Credit')&&!form.party)return toast(form.kind==='income'?'Customer name is required.':'Supplier name is required.');
+let openingDate=opening().date;if(openingDate&&form.date<openingDate)return toast('Entry date is before the Opening Balance date. Use the opening date or later so the tally stays correct.');
+if(form.id){let old=state.entries.find(e=>e.id===form.id),settled=+old?.settledTotal||0;if(settled>0&&(form.kind!==old.kind||form.type!==old.type))return toast('A settled credit entry cannot be changed to another type.');if(settled>0&&form.total<settled)return toast('Credit amount cannot be less than the amount already settled.')}
 if(!isAdmin()){state.requests.unshift({id:uid(),entry:{...form,id:undefined},byId:me().id,by:me().name,status:'pending',createdAt:Date.now()});audit('Entry requested',`${entryMeta(form)[0]} ${money(form.total)}`);save();closeSheet();render();return toast('Admin approval pending')}
-if(form.id){let i=state.entries.findIndex(e=>e.id===form.id);state.entries[i]={...state.entries[i],...form};audit('Entry edited',money(form.total))}
+if(form.id){let i=state.entries.findIndex(e=>e.id===form.id),old=state.entries[i];state.entries[i]={...old,...form,status:form.type.includes('Credit')?((+old.settledTotal||0)>=form.total?'settled':'pending'):'done'};audit('Entry edited',money(form.total))}
 else{state.entries.unshift({...form,id:uid(),createdAt:Date.now(),createdBy:me().name,status:form.type.includes('Credit')?'pending':'done',settledCash:0,settledUpi:0,settledTotal:0});audit('Entry added',`${entryMeta(form)[0]} ${money(form.total)}`)}
 save();closeSheet();render();toast('Saved ✓')}
 function openEntry(id){let e=state.entries.find(x=>x.id===id);if(!e)return;let m=entryMeta(e),remain=e.total-(e.settledTotal||0);
@@ -352,7 +366,7 @@ ${isAdmin()&&e.type.includes('Credit')&&e.status==='pending'?`<div class="label"
 <div class="totalStrip">Pending <b>${money(remain)}</b></div><button class="save" onclick="settle('${e.id}')">Settle Credit</button>`:''}
 ${isAdmin()?`<button class="save ghost" onclick='openEntryForm("${e.kind}",${JSON.stringify(e).replace(/'/g,"\\'")})'>Edit Entry</button>`:''}`)}
 function settle(id){let e=state.entries.find(x=>x.id===id),c=+$('#sCash').value||0,u=+$('#sUpi').value||0,remain=e.total-(e.settledTotal||0);
-if(c+u<=0||c+u>remain)return toast('Please check the settlement amount.');e.settledCash=(e.settledCash||0)+c;e.settledUpi=(e.settledUpi||0)+u;e.settledTotal=(e.settledTotal||0)+c+u;if(e.settledTotal>=e.total)e.status='settled';
+if(c<0||u<0||c+u<=0||c+u>remain)return toast('Please check the settlement amount.');e.settledCash=(e.settledCash||0)+c;e.settledUpi=(e.settledUpi||0)+u;e.settledTotal=(e.settledTotal||0)+c+u;if(e.settledTotal>=e.total)e.status='settled';
 audit('Credit settled',`${e.party} ${money(c+u)}`);save();closeSheet();render();toast('Settled ✓')}
 function deleteEntry(id){if(!confirm('Delete this entry?'))return;state.entries=state.entries.filter(e=>e.id!==id);audit('Entry deleted',id);save();closeSheet();render();toast('Deleted')}
 function openCategoryForm(){sheet(`<div class="sheetHead"><h2>Add Category</h2><button class="x" onclick="drawForm()">×</button></div>
@@ -367,7 +381,7 @@ sheet(`<div class="sheetHead"><h2>${isAdmin()?'Admin Approvals':'My Requests'}</
 ${isAdmin()?`<div class="label">Account Requests • Admin ${approvedAdmins().length}/${MAX_ADMINS}</div>${(state.accountRequests||[]).map(accountReqRow).join('')||'<div class="empty">No account requests yet.</div>'}<div class="label">Entry Requests</div>`:''}
 ${list.map(r=>`<div class="card" style="margin-bottom:8px"><b>${esc(entryMeta(r.entry)[0])} • ${money(r.entry.total)}</b><div class="sub">${esc(r.by)} • ${fmtDate(r.entry.date)} ${r.entry.party?'• '+esc(r.entry.party):''}</div><div class="sub">Status: ${r.status[0].toUpperCase()+r.status.slice(1)}${r.decidedBy?' • '+esc(r.decidedBy):''}</div>
 ${isAdmin()&&r.status==='pending'?`<div class="rowBtns" style="margin-top:10px"><button class="pillbtn" onclick="decide('${r.id}',true)">Approve</button><button class="danger" onclick="decide('${r.id}',false)">Reject</button></div>`:''}</div>`).join('')||'<div class="empty">No requests yet.</div>'}`)}
-function decide(id,ok){let r=state.requests.find(x=>x.id===id);r.status=ok?'approved':'rejected';r.decidedBy=me().name;r.decidedAt=new Date().toISOString();r.seenByPartner=false;
+function decide(id,ok){let r=state.requests.find(x=>x.id===id);if(ok&&((+r.entry.cash||0)<0||(+r.entry.upi||0)<0||(+r.entry.total||0)<=0))return toast('This request has an incorrect amount.');if(ok&&opening().date&&r.entry.date<opening().date)return toast('This entry is before the Opening Balance date.');r.status=ok?'approved':'rejected';r.decidedBy=me().name;r.decidedAt=new Date().toISOString();r.seenByPartner=false;
 if(ok)state.entries.unshift({...r.entry,id:uid(),createdAt:Date.now(),createdBy:r.by,approvedBy:me().name,status:r.entry.type.includes('Credit')?'pending':'done',settledCash:0,settledUpi:0,settledTotal:0});
 audit(ok?'Entry approved':'Entry rejected',`${r.by} ${money(r.entry.total)}`);save();openApprovals();render();toast(ok?'Approved ✓':'Rejected')}
 function accountReqRow(r){return `<div class="card" style="margin-bottom:8px"><b>${esc(r.name)} • ${r.role==='admin'?'Admin':'Partner'}</b><div class="sub">@${esc(r.username)} • ${esc(r.email)}</div><div class="sub">Status: ${r.status[0].toUpperCase()+r.status.slice(1)}${r.decidedBy?' • '+esc(r.decidedBy):''} • ${new Date(r.createdAt).toLocaleString('en-IN')}</div>
@@ -579,7 +593,7 @@ render();restoreFromBackup();if(syncCfg().connected&&syncCfg().auto)setTimeout((
       location.reload();
     });
     window.addEventListener('load',function(){
-      navigator.serviceWorker.register('sw.js?v=13',{updateViaCache:'none'})
+      navigator.serviceWorker.register('sw.js?v=14',{updateViaCache:'none'})
         .then(function(reg){
           function ask(){try{reg.update()}catch(e){}}
           ask();
