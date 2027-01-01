@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- DAWA Pharmacy & Cosmetics APP_VERSION:5 -->
+<!-- DAWA Pharmacy & Cosmetics APP_VERSION:6 -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#064e3b"><title>DAWA Pharmacy & Cosmetics</title>
@@ -154,14 +154,32 @@ input:focus,select:focus,textarea:focus{border-color:#0b6b4a;box-shadow:0 0 0 3p
 @media(max-width:360px){#app,.login{padding-left:14px;padding-right:14px}.heroWrap,.roleSwipe{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.brand h1{font-size:23px}.hero .big{font-size:34px}.card .amt{font-size:19px}.cat{font-size:12px;padding:9px}}
 </style></head><body><div id="root"></div>
 <script>
-const APP_VERSION=5,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
+const APP_VERSION=6,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN'),today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-let state=load(),session=JSON.parse(sessionStorage.getItem(SES)||localStorage.getItem(SES)||'null'),tab='home',filter='all',catFilter='All',search='',reportMonth=today().slice(0,7),heroPage=0,calMonth=today().slice(0,7),authRole='admin',authMode='role';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function cookieGet(n){let m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):null}
+function cookieSet(n,v){document.cookie=n+'='+encodeURIComponent(v)+'; Max-Age=31536000; Path=/; SameSite=Lax'}
+function cookieDel(n){document.cookie=n+'=; Max-Age=0; Path=/; SameSite=Lax'}
+let idbP=null;
+function idb(){if(!idbP)idbP=new Promise(res=>{try{let r=indexedDB.open('dawaPharmacyDB',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});return idbP}
+async function idbGet(k){let db=await idb();if(!db)return null;return new Promise(res=>{try{let q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})}
+async function idbSet(k,v){let db=await idb();if(!db)return;try{db.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}}
+async function idbDel(k){let db=await idb();if(!db)return;try{db.transaction('kv','readwrite').objectStore('kv').delete(k)}catch(e){}}
+function setSession(u){session={id:u.id};store.set(SES,JSON.stringify(session));cookieSet('dawaSession',u.id);cookieSet('dawaUser',u.username||u.email||'');idbSet('session',session);if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{})}
+function clearSession(){session=null;store.del(SES);cookieDel('dawaSession');idbDel('session')}
+let state=load(),session=null;try{session=JSON.parse(store.get(SES)||'null')}catch(e){}
+if(!session?.id){let cid=cookieGet('dawaSession');if(cid)session={id:cid}}
+let tab='home',filter='all',catFilter='All',search='',reportMonth=today().slice(0,7),heroPage=0,calMonth=today().slice(0,7),authRole='admin',authMode=state.users.length?'login':'role';
+async function restoreFromBackup(){let bs=await idbGet('state'),bSes=await idbGet('session');let changed=false;
+if((!state.users.length)&&bs&&Array.isArray(bs.users)&&bs.users.length){state=Object.assign(defaults(),bs);store.set(KEY,JSON.stringify(state));changed=true}
+if(!session?.id&&bSes?.id){session=bSes;changed=true}
+if(session?.id&&me()){store.set(SES,JSON.stringify(session));cookieSet('dawaSession',session.id);if(changed||authMode!=='login')render();else render()}
+else if(changed){authMode=state.users.length?'login':'role';render()}}
 function defaults(){return{users:[],entries:[],requests:[],accountRequests:[],opening:{date:'',cash:0,upi:0,salesCredit:0,purchaseCredit:0,salesSettledCash:0,salesSettledUpi:0,purchaseSettledCash:0,purchaseSettledUpi:0,note:'',updatedBy:'',updatedAt:''},categories:[{name:'Medicine',icon:'pill',cls:'g1'},{name:'Supplements',icon:'leaf',cls:'g6'},{name:'Cosmetics',icon:'spark',cls:'g5'},{name:'Others',icon:'box',cls:'g4'}],audit:[]}}
-function load(){try{let s=JSON.parse(localStorage.getItem(KEY));return s&&Array.isArray(s.users)?Object.assign(defaults(),s):defaults()}catch(e){return defaults()}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function load(){try{let s=JSON.parse(store.get(KEY));return s&&Array.isArray(s.users)?Object.assign(defaults(),s):defaults()}catch(e){return defaults()}}
+function save(){let ok=store.set(KEY,JSON.stringify(state));idbSet('state',state);if(!ok)toast('Storage is blocked in this browser. Open the app in Safari and Add to Home Screen so your login and data stay saved.')}
 async function hash(x){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dawa:'+x));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 function me(){return state.users.find(u=>u.id===session?.id&&!u.disabled)}
 function isAdmin(){return me()?.role==='admin'}
@@ -410,12 +428,13 @@ authRole==='admin'?`<div class="infoCard">${tile('shield','g6')}<div><b>Admin sl
 <div class="authLink blue">${first?'':'<button onclick="authMode=\'role\';authView()">← Role</button>&nbsp;•&nbsp;'}<button onclick="authMode='login';authView()">Already approved? Login</button></div>`}
 else{body=authHead('Login','DAWA • Approved users',4)+
 `<div class="welcome"><img src="dawa-logo.png" alt="DAWA logo"><h2>Welcome back</h2></div>`+authSeg()+
-`<form onsubmit="login(event)"><div class="fieldLabel">Email / Username</div><input id="lUser" required autocapitalize="none" autocomplete="username">
+`<form onsubmit="login(event)"><div class="fieldLabel">Email / Username</div><input id="lUser" required autocapitalize="none" autocomplete="username" value="${esc(cookieGet('dawaUser')||'')}">
 <div class="fieldLabel">Password</div><input id="lPin" type="password" required placeholder="••••••••" autocomplete="current-password">
 <button class="save">Login</button></form>
 <div class="warnCard"><span style="color:#d97706;font-size:20px;font-weight:900">!</span><div><b>No approval, no login</b><span>Restricted accounts show who restricted them.</span></div></div>
 <div class="authLink">New user?&nbsp;<button onclick="authMode='create';authView()">Create account</button></div>`}
 $('#root').innerHTML=`<div class="login"><div class="loginCard">${body}
+${(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'':'<p style="text-align:center;color:#8a6d1f;background:#fff8e1;border:1px solid #ecd28a;border-radius:12px;padding:9px 11px;font-size:11px;line-height:1.5;margin-top:16px">To stay logged in, open this link in <b>Safari</b>, tap <b>Share → Add to Home Screen</b>, then always open DAWA from that icon. Login inside another app browser may be cleared when it closes.</p>'}
 <p style="text-align:center;color:#8aa79a;font-size:11px;margin-top:18px">Maximum 3 admins • Partners: reports only<br>DAWA Pharmacy v${APP_VERSION}</p></div></div>`;
 let rs=$('#roleSwipe');if(rs&&authRole==='partner')requestAnimationFrame(()=>rs.scrollLeft=rs.scrollWidth)}
 
@@ -424,20 +443,20 @@ if(!name||!email.includes('@')||!username||pin.length<6)return toast('Enter a na
 if(state.users.some(u=>u.username===username||u.email===email)||(state.accountRequests||[]).some(r=>r.status==='pending'&&(r.username===username||r.email===email)))return toast('This username or email already exists.');
 if(role==='admin'&&!first&&adminSlotsUsed()>=MAX_ADMINS)return toast('The maximum of 3 admins has been reached.');
 let pinHash=await hash(pin);
-if(first){let u={id:uid(),name,email,username,role:'admin',pinHash,approved:true,approvedBy:'First Admin',approvedAt:new Date().toISOString()};state.users=[u];session={id:u.id};localStorage.setItem(SES,JSON.stringify(session));audit('First admin created',name);save();render();return}
+if(first){let u={id:uid(),name,email,username,role:'admin',pinHash,approved:true,approvedBy:'First Admin',approvedAt:new Date().toISOString()};state.users=[u];setSession(u);audit('First admin created',name);save();render();return}
 let r={id:uid(),name,email,username,role,pinHash,status:'pending',createdAt:Date.now()};state.accountRequests??=[];state.accountRequests.unshift(r);audit('Account requested',`${name} • ${role==='admin'?'Admin':'Partner'}`);save();authMode='login';authView();accountStatusPopup(r)}
 async function login(e){e.preventDefault();let id=$('#lUser').value.trim().toLowerCase(),pinHash=await hash($('#lPin').value);
 let u=state.users.find(x=>(x.username===id||x.email===id)&&x.pinHash===pinHash);
 if(u&&u.role!==authRole)return toast(`This account is registered as ${u.role==='admin'?'Admin':'Partner'}.`);
 if(u&&u.disabled){sheet(`<div style="text-align:center;padding:8px"><div style="display:grid;place-items:center">${tile('lock','g2')}</div><h2 style="color:#064e3b">Access Restricted</h2><p>Restricted by <b>${esc(u.disabledBy||'Admin')}</b>${u.disabledAt?`<br>${new Date(u.disabledAt).toLocaleString('en-IN')}`:''}</p><button class="save" onclick="closeSheet()">OK</button></div>`);return}
 if(!u){let r=(state.accountRequests||[]).find(x=>(x.username===id||x.email===id)&&x.pinHash===pinHash);if(r)return accountStatusPopup(r);return toast('Incorrect email, username, or password.')}
-session={id:u.id};localStorage.setItem(SES,JSON.stringify(session));sessionStorage.removeItem('dawaRestrictedShown');render()}
-function logout(){session=null;authMode='role';localStorage.removeItem(SES);render()}
+setSession(u);try{sessionStorage.removeItem('dawaRestrictedShown')}catch(e){}render()}
+function logout(){clearSession();authMode=state.users.length?'login':'role';render()}
 function download(name,text,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function exportData(){download('dawa-pharmacy-backup.json',JSON.stringify(state,null,2),'application/json')}
-function importData(input){let f=input.files[0];if(!f)return;f.text().then(t=>{let s=JSON.parse(t);if(!Array.isArray(s.users)||!Array.isArray(s.entries))throw 0;if(!confirm('Replace the current data with this backup?'))return;state=Object.assign(defaults(),s);save();render();toast('Backup imported ✓')}).catch(()=>toast('This backup file is not valid.'))}
+function importData(input){let f=input.files[0];if(!f)return;f.text().then(t=>{let s=JSON.parse(t);if(!Array.isArray(s.users)||!Array.isArray(s.entries))throw 0;if(!confirm('Replace the current data with this backup?'))return;state=Object.assign(defaults(),s);if(!me())clearSession();authMode=state.users.length?'login':'role';save();render();toast('Backup imported ✓')}).catch(()=>toast('This backup file is not valid.'))}
 function downloadReport(){let rows=[['Date','Type','Category','Party','Cash','UPI','Total','Status'],...monthEntries(reportMonth).map(e=>[e.date,e.type,e.category||'',e.party||'',e.cash,e.upi,e.total,e.status])];
 download(`dawa-report-${reportMonth}.csv`,rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv')}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=4').catch(()=>{});
-render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=6').catch(()=>{});
+render();restoreFromBackup();
 </script></body></html>
