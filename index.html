@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- DAWA Pharmacy & Cosmetics APP_VERSION:10 -->
+<!-- DAWA Pharmacy & Cosmetics APP_VERSION:11 -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#064e3b"><title>DAWA Pharmacy & Cosmetics</title>
@@ -156,7 +156,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0b6b4a;outline-offset
 @media(max-width:360px){.brand h1{font-size:18px}.hero .big{font-size:25px}.card .amt{font-size:15px}.cat{font-size:10px;padding:7px 1px 6px}}
 </style></head><body><div id="root"></div>
 <script>
-const APP_VERSION=10,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
+const APP_VERSION=11,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN'),today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -459,7 +459,7 @@ function exportData(){download('dawa-pharmacy-backup.json',JSON.stringify(state,
 function importData(input){let f=input.files[0];if(!f)return;f.text().then(t=>{let s=JSON.parse(t);if(!Array.isArray(s.users)||!Array.isArray(s.entries))throw 0;if(!confirm('Replace the current data with this backup?'))return;state=Object.assign(defaults(),s);if(!me())clearSession();authMode=state.users.length?'login':'role';save();render();toast('Backup imported ✓')}).catch(()=>toast('This backup file is not valid.'))}
 function downloadReport(){let rows=[['Date','Type','Category','Party','Cash','UPI','Total','Status'],...monthEntries(reportMonth).map(e=>[e.date,e.type,e.category||'',e.party||'',e.cash,e.upi,e.total,e.status])];
 download(`dawa-report-${reportMonth}.csv`,rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv')}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=10').catch(()=>{});
+/* Service worker registration + self-update: see the update script at the end of the page. */
 
 /* Google Drive Auto Sync (same pattern as Expenses Tracker) */
 const DRIVE_FILE='dawa-pharmacy.json',CLIENT_ID='79823977509-rs1ch1o0stghjrlhf73nnto3s4muk7s4.apps.googleusercontent.com';
@@ -503,4 +503,85 @@ function driveDisconnect(){driveToken='';driveTokenExp=0;store.del(KEY+'.driveTo
 document.addEventListener('click',()=>{if(syncCfg().connected&&syncCfg().auto&&!driveTokenFresh())driveEnsure().then(ok=>{if(ok)drivePull().catch(()=>{})})},{once:true});
 
 render();restoreFromBackup();if(syncCfg().connected&&syncCfg().auto)setTimeout(()=>drivePull().catch(()=>{}),1200);
-</script></body></html>
+</script>
+<script>
+/* DAWA v11 force-update (same proven pattern as Abdul Apps Hub /
+   Expenses Tracker): every open / return-to-front checks the live
+   page version with a no-store fresh request. If a newer version is
+   uploaded, old DAWA caches are dropped and the page reloads once
+   with ?fresh=, which the service worker always bypasses to the
+   network — so an upload can no longer sit unseen in old cache.
+   Loop guard: max 3 force reloads per version. Account, entries,
+   opening balance and sync data are never touched by this. */
+(function(){
+  var lastCheck=0;
+  function checkUpdate(){
+    if(location.protocol.indexOf('http')!==0)return;
+    var now=Date.now();if(now-lastCheck<15000)return;lastCheck=now;
+    fetch('index.html?fresh='+now,{cache:'no-store',headers:{Range:'bytes=0-300'}})
+      .then(function(r){return r.ok?r.text():''})
+      .then(function(txt){
+        var m=txt.match(/APP_VERSION:(\d+)/);if(!m)return;
+        var latest=+m[1];
+        if(latest<=APP_VERSION){
+          try{sessionStorage.removeItem('dawaReloadedV'+latest)}catch(e){}
+          return;
+        }
+        var key='dawaReloadedV'+latest,tries=0;
+        try{tries=+sessionStorage.getItem(key)||0}catch(e){}
+        if(tries>=3)return;
+        try{sessionStorage.setItem(key,String(tries+1))}catch(e){}
+        var go=function(){
+          var u=new URL(location.href);
+          u.searchParams.set('v',latest);
+          u.searchParams.set('fresh',Date.now());
+          location.replace(u.toString());
+        };
+        if(window.caches&&caches.keys){
+          caches.keys().then(function(keys){
+            return Promise.all(keys.filter(function(k){return k.indexOf('dawa-')===0})
+              .map(function(k){return caches.delete(k)}));
+          }).then(go,go);
+        }else go();
+      }).catch(function(){});
+  }
+  window.addEventListener('load',checkUpdate);
+  window.addEventListener('pageshow',checkUpdate);
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible')checkUpdate();
+  });
+
+  if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+    var hadController=!!navigator.serviceWorker.controller,reloading=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(!hadController||reloading)return;reloading=true;
+      try{
+        var last=+sessionStorage.getItem('dawaCtrlReloadedAt')||0;
+        if(Date.now()-last<15000)return;
+        sessionStorage.setItem('dawaCtrlReloadedAt',String(Date.now()));
+      }catch(e){}
+      location.reload();
+    });
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js?v=11',{updateViaCache:'none'})
+        .then(function(reg){
+          function ask(){try{reg.update()}catch(e){}}
+          ask();
+          window.addEventListener('pageshow',ask);
+          document.addEventListener('visibilitychange',function(){
+            if(document.visibilityState==='visible')ask();
+          });
+          if(reg.waiting)try{reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}
+          reg.addEventListener('updatefound',function(){
+            var w=reg.installing;if(!w)return;
+            w.addEventListener('statechange',function(){
+              if(w.state==='installed'&&navigator.serviceWorker.controller)
+                try{w.postMessage({type:'SKIP_WAITING'})}catch(e){}
+            });
+          });
+        }).catch(function(){});
+    });
+  }
+})();
+</script>
+</body></html>
