@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- DAWA Pharmacy & Cosmetics APP_VERSION:11 -->
+<!-- DAWA Pharmacy & Cosmetics APP_VERSION:12 -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#064e3b"><title>DAWA Pharmacy & Cosmetics</title>
@@ -156,7 +156,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #0b6b4a;outline-offset
 @media(max-width:360px){.brand h1{font-size:18px}.hero .big{font-size:25px}.card .amt{font-size:15px}.cat{font-size:10px;padding:7px 1px 6px}}
 </style></head><body><div id="root"></div>
 <script>
-const APP_VERSION=11,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
+const APP_VERSION=12,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN'),today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -463,7 +463,7 @@ download(`dawa-report-${reportMonth}.csv`,rows.map(r=>r.map(x=>`"${String(x).rep
 
 /* Google Drive Auto Sync (same pattern as Expenses Tracker) */
 const DRIVE_FILE='dawa-pharmacy.json',CLIENT_ID='79823977509-rs1ch1o0stghjrlhf73nnto3s4muk7s4.apps.googleusercontent.com';
-let driveToken=store.get(KEY+'.driveToken')||'',driveTokenExp=+(store.get(KEY+'.driveTokenExp')||0),driveFileId=store.get(KEY+'.driveFileId')||'',driveBusy=false,driveTimer=null,driveMsg='';
+let driveToken=store.get(KEY+'.driveToken')||'',driveTokenExp=+(store.get(KEY+'.driveTokenExp')||0),driveFileId=store.get(KEY+'.driveFileId')||'',driveBusy=false,driveTimer=null,driveMsg='',drivePullBusy=false,driveLastPull=0;
 function syncCfg(){state.sync=Object.assign({auto:true,connected:false,email:'',lastSync:0,updatedAt:0},state.sync||{});return state.sync}
 function syncStatusText(){let c=syncCfg();if(driveMsg)return driveMsg;if(!c.connected)return'Not connected — connect Google Drive to start Auto Sync.';return'Connected'+(c.email?' • '+c.email:'')+(c.lastSync?' • Last synced '+new Date(c.lastSync).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'')}
 function syncChip(){let c=syncCfg();return `<button class="syncChip ${c.connected?'on':''}" onclick="go('users')"><i></i><span>${c.connected?'Auto Sync '+(c.auto?'on':'off')+(c.lastSync?' • Synced '+new Date(c.lastSync).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}):''):'Auto Sync not connected — tap to connect Google Drive'}</span><b>›</b></button>`}
@@ -480,7 +480,7 @@ async function driveEnsure(){if(driveTokenFresh())return true;if(!syncCfg().conn
 async function driveFind(){let q=encodeURIComponent("name='"+DRIVE_FILE+"' and trashed=false");let r=await fetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&fields=files(id,modifiedTime)',{headers:driveHeaders()});if(!r.ok)throw new Error('Drive list failed ('+r.status+')');let j=await r.json();return(j.files&&j.files[0])||null}
 async function driveUpload(){if(driveBusy||!syncCfg().auto)return;if(!state.users.length)return;if(!driveTokenFresh()&&!(await driveEnsure())){setSyncMsg('Auto Sync will resume on the next tap — data is safe on this phone.');return}
 driveBusy=true;setSyncMsg('Syncing to Google Drive…');
-try{let payload=JSON.stringify({updatedAt:syncCfg().updatedAt||Date.now(),state});let meta=driveFileId?{name:DRIVE_FILE}:{name:DRIVE_FILE,parents:['appDataFolder']};
+try{if(!syncCfg().updatedAt)syncCfg().updatedAt=Date.now();let payload=JSON.stringify({updatedAt:syncCfg().updatedAt,state});let meta=driveFileId?{name:DRIVE_FILE}:{name:DRIVE_FILE,parents:['appDataFolder']};
 let form=new FormData();form.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));form.append('file',new Blob([payload],{type:'application/json'}));
 let r=await fetch('https://www.googleapis.com/upload/drive/v3/files'+(driveFileId?'/'+driveFileId:'')+'?uploadType=multipart',{method:driveFileId?'PATCH':'POST',headers:driveHeaders(),body:form});
 if(!r.ok&&(r.status===403||r.status===404)&&driveFileId){driveFileId='';store.del(KEY+'.driveFileId');return driveBusy=false,driveUpload()}
@@ -488,24 +488,40 @@ if(!r.ok)throw new Error('Drive upload failed ('+r.status+')');let j=await r.jso
 syncCfg().lastSync=Date.now();driveMsg='';store.set(KEY,JSON.stringify(state));idbSet('state',state);setSyncMsg(syncStatusText());if(tab==='home'||tab==='users')render()}
 catch(e){setSyncMsg('Sync failed — data is safe on this phone. '+e.message)}driveBusy=false}
 function scheduleDriveSync(){let c=syncCfg();if(!c.connected||!c.auto)return;clearTimeout(driveTimer);driveTimer=setTimeout(()=>driveUpload().catch(()=>{}),2500)}
-async function drivePull(){if(!driveTokenFresh()&&!(await driveEnsure())){setSyncMsg('Tap Sync Now to reconnect Google Drive.');return}
+/* v12: the old pull kept this phone's OLD sync.updatedAt after
+   loading the Drive copy, so Drive stayed "newer" forever and the
+   load popup came back on every open — OK or Cancel. Now: loading
+   adopts the Drive timestamp, Auto Sync loads silently (that is
+   what Auto Sync means), a Cancel is remembered for that exact
+   Drive copy, and equal copies are not re-uploaded. A Drive copy
+   with fewer entries/users than this phone is never loaded
+   silently — that one still asks, once per Drive copy. */
+async function drivePull(manual){if(drivePullBusy)return;if(!manual&&Date.now()-driveLastPull<30000)return;drivePullBusy=true;driveLastPull=Date.now();
+try{if(!driveTokenFresh()&&!(await driveEnsure())){setSyncMsg('Tap Sync Now to reconnect Google Drive.');return}
 setSyncMsg('Checking Google Drive…');let f=await driveFind();if(!f)return driveUpload();driveFileId=f.id;store.set(KEY+'.driveFileId',f.id);
 let r=await fetch('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media',{headers:driveHeaders()});if(!r.ok)throw new Error('Drive download failed ('+r.status+')');let j=await r.json();
-if(j?.state&&Array.isArray(j.state.users)&&j.state.users.length&&(j.updatedAt||0)>(syncCfg().updatedAt||0)){
-if(state.users.length&&!confirm('Newer DAWA data found in Google Drive. Load it on this phone?')){setSyncMsg('Drive copy not loaded.');return}
-let keepSync=syncCfg();state=Object.assign(defaults(),j.state);state.sync=Object.assign({},state.sync||{},keepSync,{connected:true,lastSync:Date.now()});
-store.set(KEY,JSON.stringify(state));idbSet('state',state);if(!me())clearSession();authMode=state.users.length?'login':'role';driveMsg='';render();toast('Loaded newer data from Google Drive ✓');return}
-driveMsg='';syncCfg().lastSync=Date.now();store.set(KEY,JSON.stringify(state));setSyncMsg(syncStatusText());driveUpload()}
+let remoteAt=j?.updatedAt||0,localAt=syncCfg().updatedAt||0;
+if(j?.state&&Array.isArray(j.state.users)&&j.state.users.length&&remoteAt>localAt){
+let dismissed=+(store.get(KEY+'.driveDismissed')||0);
+if(remoteAt<=dismissed){setSyncMsg('Drive copy not loaded.');return}
+let remoteThin=(j.state.entries?.length||0)<state.entries.length||j.state.users.length<state.users.length;
+if(state.users.length&&(remoteThin||!syncCfg().auto)&&!confirm('Newer DAWA data found in Google Drive. Load it on this phone?')){store.set(KEY+'.driveDismissed',String(remoteAt));setSyncMsg('Drive copy not loaded.');return}
+if(state.users.length)store.set(KEY+'.preDriveLoad',JSON.stringify({at:Date.now(),state}));
+let keepSync=syncCfg();state=Object.assign(defaults(),j.state);state.sync=Object.assign({},state.sync||{},keepSync,{connected:true,lastSync:Date.now(),updatedAt:remoteAt});
+store.del(KEY+'.driveDismissed');store.set(KEY,JSON.stringify(state));idbSet('state',state);if(!me())clearSession();authMode=state.users.length?'login':'role';driveMsg='';render();toast('Loaded newer data from Google Drive ✓');return}
+store.del(KEY+'.driveDismissed');driveMsg='';syncCfg().lastSync=Date.now();store.set(KEY,JSON.stringify(state));idbSet('state',state);setSyncMsg(syncStatusText());if(tab==='home'||tab==='users')render();
+if(localAt>remoteAt||!j?.state?.users?.length)await driveUpload()}
+finally{drivePullBusy=false}}
 function driveConnect(){if(!window.google?.accounts)return toast('Google sign-in is still loading — try again in a moment.');
-if(driveTokenFresh())return drivePull().catch(e=>setSyncMsg('Sync failed — '+e.message));
-driveRequestToken(false).then(ok=>{if(ok){render();drivePull().catch(e=>setSyncMsg('Sync failed — '+e.message))}else toast('Google sign-in was cancelled.')})}
+if(driveTokenFresh())return drivePull(true).catch(e=>setSyncMsg('Sync failed — '+e.message));
+driveRequestToken(false).then(ok=>{if(ok){render();drivePull(true).catch(e=>setSyncMsg('Sync failed — '+e.message))}else toast('Google sign-in was cancelled.')})}
 function driveDisconnect(){driveToken='';driveTokenExp=0;store.del(KEY+'.driveToken');store.del(KEY+'.driveTokenExp');syncCfg().connected=false;syncCfg().email='';driveMsg='';store.set(KEY,JSON.stringify(state));render();toast('Google Drive disconnected. The Drive copy stays in your Google account.')}
 document.addEventListener('click',()=>{if(syncCfg().connected&&syncCfg().auto&&!driveTokenFresh())driveEnsure().then(ok=>{if(ok)drivePull().catch(()=>{})})},{once:true});
 
 render();restoreFromBackup();if(syncCfg().connected&&syncCfg().auto)setTimeout(()=>drivePull().catch(()=>{}),1200);
 </script>
 <script>
-/* DAWA v11 force-update (same proven pattern as Abdul Apps Hub /
+/* DAWA v12 sync-popup fix + v11 force-update (same proven pattern as Abdul Apps Hub /
    Expenses Tracker): every open / return-to-front checks the live
    page version with a no-store fresh request. If a newer version is
    uploaded, old DAWA caches are dropped and the page reloads once
@@ -563,7 +579,7 @@ render();restoreFromBackup();if(syncCfg().connected&&syncCfg().auto)setTimeout((
       location.reload();
     });
     window.addEventListener('load',function(){
-      navigator.serviceWorker.register('sw.js?v=11',{updateViaCache:'none'})
+      navigator.serviceWorker.register('sw.js?v=12',{updateViaCache:'none'})
         .then(function(reg){
           function ask(){try{reg.update()}catch(e){}}
           ask();

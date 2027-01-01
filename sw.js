@@ -1,4 +1,6 @@
-/* DAWA Pharmacy — v11 force-update fix (v10 calendar full-month +
+/* DAWA Pharmacy — v12 sync-popup fix (Drive load adopts the
+   Drive timestamp, Auto Sync loads silently, Cancel remembered;
+   v11 force-update, v10 calendar full-month +
    swipe side-only + round Gold Halo + kept; v9 Expenses-compare
    sizes, v8 Auto Sync, English only, max 3 admins kept).
    Problem: Abdul's phone kept showing v9 after close/reopen —
@@ -12,7 +14,7 @@
    share this origin, so their caches are never touched.
    Account/entries/opening/sync data live in local storage, never
    in this cache — untouched. */
-var CACHE = "dawa-v11";
+var CACHE = "dawa-v12";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./dawa-logo.png", "./shop-bg.jpg", "./icon-192.png",
   "./icon-512.png", "./apple-touch-icon.png"];
