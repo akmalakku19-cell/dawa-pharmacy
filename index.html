@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- DAWA Pharmacy & Cosmetics APP_VERSION:1 -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#064e3b"><title>DAWA Pharmacy & Cosmetics</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#e9f6ee;color:#12352a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{max-width:520px;margin:auto;min-height:100dvh;background:linear-gradient(180deg,#dff3e6,#f4fbf5 42%,#eef8f0)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}input,select,textarea{width:100%;border:1px solid #cfe5d6;background:#fff;border-radius:14px;padding:12px 13px;outline:none;color:#12352a;font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:#0b6b4a;box-shadow:0 0 0 3px #0b6b4a22}
+#app{padding:calc(env(safe-area-inset-top) + 14px) 14px 104px}
+.top{display:flex;align-items:center;gap:11px;margin-bottom:12px}.logo{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #d9ae3f;box-shadow:0 5px 16px #064e3b26;background:#fff}
+.brand{flex:1;min-width:0}.brand h1{font-family:Georgia,serif;font-size:27px;letter-spacing:.08em;margin:0;color:#064e3b;line-height:1}.brand p{margin:4px 0 0;font-size:10px;letter-spacing:.16em;font-weight:800;color:#47705f}.goldline{height:2px;background:linear-gradient(90deg,#d9ae3f,#f2d98a,#d9ae3f);border-radius:9px;margin:0 2px 14px}
+.iconbtn{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid #cfe5d6;display:grid;place-items:center;position:relative;color:#064e3b;font-weight:900}.badge{position:absolute;top:-4px;right:-4px;background:#c0392b;color:#fff;border-radius:99px;min-width:19px;height:19px;font-size:11px;display:grid;place-items:center;padding:0 4px}
+.heroWrap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;margin:0 -14px;padding:0 14px 2px}.heroWrap::-webkit-scrollbar{display:none}
+.hero{min-width:100%;scroll-snap-align:start;background:linear-gradient(145deg,#043d2e,#0b6b4a);color:#fff;border-radius:24px;padding:18px;box-shadow:0 14px 30px #064e3b33;min-height:190px}
+.hero small{color:#bfe8d2;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px}.hero .big{font-size:34px;font-weight:900;margin:6px 0 14px}.heroGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.heroGrid div{background:#ffffff18;border:1px solid #ffffff24;border-radius:16px;padding:11px}.heroGrid span{display:block;font-size:11px;color:#cdeedd}.heroGrid b{font-size:16px}
+.dots{display:flex;justify-content:center;gap:6px;margin:9px}.dots i{width:7px;height:7px;border-radius:99px;background:#b9d8c5}.dots i.on{width:20px;background:#d9ae3f}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.card{background:#fff;border:1px solid #d8ecdf;border-radius:20px;padding:15px;box-shadow:0 7px 20px #064e3b12}.card small{color:#648173;font-weight:800}.card .amt{font-size:23px;font-weight:900;margin-top:5px;color:#064e3b}.card .sub{font-size:12px;color:#718a7e;margin-top:3px}
+.secHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 2px 10px}.secHead h2{font-size:17px;margin:0;color:#064e3b}.pillbtn{background:#064e3b;color:#fff;border-radius:99px;padding:8px 13px;font-weight:800;font-size:13px}.ghost{background:#fff;color:#064e3b;border:1px solid #cfe5d6}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}.pill{white-space:nowrap;background:#fff;border:1px solid #cfe5d6;color:#315f4e;border-radius:99px;padding:8px 13px;font-weight:800;font-size:13px}.pill.on{background:#064e3b;color:#fff;border-color:#d9ae3f}
+.groupDate{display:flex;justify-content:space-between;color:#648173;font-size:12px;font-weight:900;margin:14px 3px 7px;text-transform:uppercase;letter-spacing:.04em}
+.txList{background:#fff;border:1px solid #d8ecdf;border-radius:20px;overflow:hidden}.tx{display:flex;gap:11px;align-items:center;padding:12px 13px 12px 16px;position:relative;width:100%;text-align:left;background:#fff;color:#12352a}.tx+.tx{border-top:1px solid #edf5ef}.tx:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:9px;background:linear-gradient(#2fbf71,#0b6b4a)}.tx.exp:before{background:linear-gradient(#e0b84f,#b7791f)}.tx.credit:before{background:linear-gradient(#f2c94c,#d97706)}
+.tile{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:0 0 auto;box-shadow:inset 0 1px 0 #ffffff66}.tile svg{width:23px;height:23px}.g1{background:linear-gradient(145deg,#2fbf71,#087f5b)}.g2{background:linear-gradient(145deg,#f2c94c,#d97706)}.g3{background:linear-gradient(145deg,#38bdf8,#2563eb)}.g4{background:linear-gradient(145deg,#a78bfa,#7c3aed)}.g5{background:linear-gradient(145deg,#fb7185,#e11d48)}.g6{background:linear-gradient(145deg,#14b8a6,#0f766e)}
+.txMain{flex:1;min-width:0}.txMain b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.txMain span{font-size:12px;color:#718a7e}.txAmt{text-align:right;font-weight:900}.txAmt span{display:block;font-size:11px;color:#718a7e;font-weight:700}.pos{color:#087f5b}.neg{color:#b45309}
+.empty{background:#fff;border:1px dashed #b9d8c5;border-radius:20px;padding:26px;text-align:center;color:#648173}
+.bars{display:flex;align-items:end;gap:9px;height:112px;margin-top:12px}.barCol{flex:1;text-align:center;font-size:11px;color:#cdeedd}.barCol b{display:block;font-size:10px;color:#fff;margin-bottom:5px;white-space:nowrap}.bar{margin:auto;width:100%;max-width:34px;border-radius:10px 10px 4px 4px;background:#7ed6a5;min-height:5px}.bar.today{background:#f2c94c}.bar.max{background:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.cal div{text-align:center;font-size:11px;padding:6px 1px;border-radius:10px;background:#ffffff14}.cal b{display:block;font-size:13px}.cal .today{outline:2px solid #f2c94c}.cal .due{background:#f2c94c33}.cal .head{background:none;color:#bfe8d2;font-weight:900}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(492px,calc(100% - 24px));background:#fffffff2;backdrop-filter:blur(14px);border:1px solid #d8ecdf;border-radius:24px;display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;align-items:center;padding:8px;box-shadow:0 16px 38px #064e3b2b;z-index:30}
+.nav button{background:none;color:#648173;font-size:11px;font-weight:900;padding:6px 2px;border-radius:16px}.nav button.on{color:#064e3b;background:#e5f5eb}.nav svg{width:22px;height:22px;display:block;margin:0 auto 2px}
+.plus{width:62px;height:62px;border-radius:50%;margin:-28px auto 0;background:radial-gradient(circle at 35% 30%,#12805c,#043d2e);color:#fff;font-size:34px;border:3px solid #d9ae3f;box-shadow:0 0 0 5px #d9ae3f33,0 12px 26px #064e3b55;display:grid;place-items:center}
+.sheetBg{position:fixed;inset:0;background:#03291d99;z-index:50;display:flex;align-items:flex-end;justify-content:center}.sheet{background:#f7fcf8;width:min(520px,100%);max-height:94dvh;overflow:auto;border-radius:28px 28px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px)}
+.sheetHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.sheetHead h2{margin:0;color:#064e3b}.x{width:38px;height:38px;border-radius:50%;background:#e5f5eb;color:#064e3b;font-size:20px;font-weight:900}
+.label{font-size:12px;font-weight:900;color:#47705f;margin:14px 2px 7px;text-transform:uppercase;letter-spacing:.05em}.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{background:#fff;border:2px solid #d8ecdf;border-radius:18px;padding:13px;text-align:left;color:#12352a}.choice.on{border-color:#0b6b4a;background:#eafff2;box-shadow:0 0 0 3px #0b6b4a18}.choice b{display:block;margin-top:7px}.choice span{font-size:12px;color:#718a7e}
+.catGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.cat{background:#fff;border:2px solid #d8ecdf;border-radius:17px;padding:10px 4px;text-align:center;font-size:12px;font-weight:900;color:#315f4e}.cat .tile{margin:0 auto 6px;width:38px;height:38px}.cat.on{border-color:#0b6b4a;background:#eafff2}
+.split{display:grid;grid-template-columns:1fr 24px 1fr;gap:8px;align-items:center}.split .plusSign{text-align:center;font-size:22px;font-weight:900;color:#b7791f}.totalStrip{margin-top:12px;background:#fff8df;border:1px solid #ecd28a;color:#7a5410;border-radius:14px;padding:10px 12px;text-align:center;font-size:13px}.totalStrip b{font-size:16px}
+.save{width:100%;margin-top:16px;background:linear-gradient(145deg,#0b6b4a,#043d2e);color:#fff;border-radius:17px;padding:15px;font-weight:900;font-size:16px;border:1px solid #d9ae3f}.danger{background:#fff1f2;color:#be123c}.rowBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rowBtns button{border-radius:15px;padding:13px;font-weight:900}
+.login{min-height:100dvh;display:grid;place-items:center;padding:18px}.loginCard{width:min(420px,100%);background:#fff;border:1px solid #d8ecdf;border-radius:28px;padding:24px;box-shadow:0 20px 50px #064e3b26;text-align:center}.loginCard img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #d9ae3f}.loginCard h1{font-family:Georgia,serif;letter-spacing:.1em;color:#064e3b;margin:12px 0 2px}.loginCard p{color:#648173;font-size:12px;letter-spacing:.14em;font-weight:800}.loginCard form{text-align:left;margin-top:18px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:112px;background:#043d2e;color:#fff;padding:12px 16px;border-radius:99px;z-index:80;font-weight:800;box-shadow:0 12px 30px #0004;max-width:92%;text-align:center}
+.userRow{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #d8ecdf;border-radius:18px;padding:12px;margin-bottom:10px}.avatar{width:42px;height:42px;border-radius:50%;background:#064e3b;color:#fff;display:grid;place-items:center;font-weight:900}.userRow main{flex:1}.userRow span{display:block;font-size:12px;color:#718a7e}.mini{padding:7px 10px;border-radius:99px;background:#e5f5eb;color:#064e3b;font-weight:900;font-size:12px}.mini.red{background:#fff1f2;color:#be123c}
+.reportGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.version{text-align:center;color:#8aa79a;font-size:12px;margin:22px}
+@media(max-width:360px){.catGrid{grid-template-columns:repeat(2,1fr)}.hero .big{font-size:29px}.brand h1{font-size:23px}}
+</style></head><body><div id="root"></div>
+<script>
+const APP_VERSION=1,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN'),today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let state=load(),session=JSON.parse(sessionStorage.getItem(SES)||localStorage.getItem(SES)||'null'),tab='home',filter='all',catFilter='All',search='',reportMonth=today().slice(0,7),heroPage=0;
+function defaults(){return{users:[],entries:[],requests:[],categories:[{name:'Medicine',icon:'pill',cls:'g1'},{name:'Supplements',icon:'leaf',cls:'g6'},{name:'Cosmetics',icon:'spark',cls:'g5'},{name:'Others',icon:'box',cls:'g4'}],audit:[]}}
+function load(){try{let s=JSON.parse(localStorage.getItem(KEY));return s&&Array.isArray(s.users)?Object.assign(defaults(),s):defaults()}catch(e){return defaults()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+async function hash(x){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dawa:'+x));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+function me(){return state.users.find(u=>u.id===session?.id&&!u.disabled)}
+function isAdmin(){return me()?.role==='admin'}
+function icon(n){const p={home:'<path d="M4 11 12 4l8 7v9h-6v-6H10v6H4z"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',report:'<path d="M5 20V10M12 20V4M19 20v-7"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',bell:'<path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',bag:'<path d="M5 8h14l-1 13H6zM9 8a3 3 0 0 1 6 0"/>',pill:'<path d="m10 4 10 10a5 5 0 0 1-7 7L3 11a5 5 0 0 1 7-7zM7 7l10 10"/>',leaf:'<path d="M5 20C5 10 12 4 21 4c0 10-6 16-15 16M5 20c3-6 7-10 12-12"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',upi:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',check:'<path d="m5 12 4 4L19 6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
+return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p[n]||p.box}</svg>`}
+function tile(ic,cls){return `<span class="tile ${cls}">${icon(ic)}</span>`}
+function toast(m){let t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3200)}
+function audit(action,detail){state.audit.unshift({id:uid(),at:new Date().toISOString(),by:me()?.name||'System',action,detail});state.audit=state.audit.slice(0,200)}
+function monthEntries(m){return state.entries.filter(e=>e.date.startsWith(m))}
+function totals(list){let inc=list.filter(e=>e.kind==='income').reduce((a,e)=>a+e.total,0),exp=list.filter(e=>e.kind==='expense').reduce((a,e)=>a+e.total,0);return{inc,exp,profit:inc-exp}}
+function credit(kind){return state.entries.filter(e=>e.type===(kind==='sales'?'salesCredit':'purchaseCredit')&&e.status==='pending').reduce((a,e)=>a+(e.total-(e.settledTotal||0)),0)}
+function balances(){let cash=0,upi=0;state.entries.forEach(e=>{let s=e.kind==='income'?1:-1;cash+=s*(e.cash||0);upi+=s*(e.upi||0);cash+=s*(e.settledCash||0);upi+=s*(e.settledUpi||0)});return{cash,upi}}
+function entryMeta(e){if(e.type==='sales')return['Sales','receipt','g1','Received'];if(e.type==='salesCredit')return['Sales Credit','clock','g2',e.status==='pending'?'Pending':'Settled'];if(e.type==='purchase')return['Purchase','bag','g3','Paid'];return['Purchase Credit','clock','g2',e.status==='pending'?'Payable':'Settled']}
+function txRow(e){let m=entryMeta(e),cat=e.category?' • '+e.category:'',party=e.party?' • '+e.party:'',split=e.total&&!e.type.includes('Credit')?`Cash ${money(e.cash)} • UPI ${money(e.upi)}`:m[3];
+return `<button class="tx ${e.kind==='expense'?'exp':''} ${e.type.includes('Credit')?'credit':''}" onclick="openEntry('${e.id}')">${tile(m[1],m[2])}<span class="txMain"><b>${esc(m[0]+cat)}</b><span>${esc((e.note||party.replace(' • ','')||split))}</span></span><span class="txAmt ${e.kind==='income'?'pos':'neg'}">${e.kind==='income'?'+':'−'}${money(e.total)}<span>${esc(split)}</span></span></button>`}
+function grouped(list){if(!list.length)return `<div class="empty">Entries onnum illa bro.<br>+ tap cheythu first entry add cheyyu.</div>`;
+let g={};list.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt).forEach(e=>(g[e.date]??=[]).push(e));
+return Object.entries(g).map(([d,es])=>{let net=es.reduce((a,e)=>a+(e.kind==='income'?e.total:-e.total),0);return `<div class="groupDate"><span>${fmtDate(d)}</span><span>${net>=0?'+':'−'}${money(Math.abs(net))}</span></div><div class="txList">${es.map(txRow).join('')}</div>`}).join('')}
+function fmtDate(d){return new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function render(){let u=me();if(!state.users.length)return setupView();if(!u)return loginView();
+let pending=state.requests.filter(r=>r.status==='pending').length;
+$('#root').innerHTML=`<main id="app"><header class="top"><img class="logo" src="dawa-logo.png" alt="DAWA logo"><div class="brand"><h1>DAWA</h1><p>PHARMACY & COSMETICS</p></div>
+<button class="iconbtn" onclick="openApprovals()" aria-label="Approvals">${icon('bell')}${isAdmin()&&pending?`<span class="badge">${pending}</span>`:''}</button>
+<button class="iconbtn" onclick="logout()" aria-label="Logout">${icon('lock')}</button></header><div class="goldline"></div>
+<div style="font-size:13px;color:#648173;margin-bottom:10px">Assalamu alaikum, <b style="color:#064e3b">${esc(u.name)}</b> • ${u.role==='admin'?'Admin • Full control':'Partner • Reports only'}</div>
+${tab==='home'?homeView():tab==='ledger'?ledgerView():tab==='reports'?reportView():usersView()}
+<div class="version">DAWA Pharmacy v${APP_VERSION} • Health ✦ Beauty ✦ Care</div></main>
+<nav class="nav"><button class="${tab==='home'?'on':''}" onclick="go('home')">${icon('home')}Home</button><button class="${tab==='ledger'?'on':''}" onclick="go('ledger')">${icon('list')}Ledger</button><button class="plus" onclick="openPlus()" aria-label="Add">+</button><button class="${tab==='reports'?'on':''}" onclick="go('reports')">${icon('report')}Reports</button><button class="${tab==='users'?'on':''}" onclick="go('users')">${icon('user')}${isAdmin()?'Users':'Profile'}</button></nav>`;
+let hw=$('#heroWrap');if(hw){hw.scrollLeft=heroPage*hw.clientWidth;hw.onscroll=()=>{heroPage=Math.round(hw.scrollLeft/hw.clientWidth);document.querySelectorAll('.dots i').forEach((d,i)=>d.className=i===heroPage?'on':'')}}
+if(u.role==='partner'&&u.restricted&&!sessionStorage.getItem('dawaRestrictedShown')){sessionStorage.setItem('dawaRestrictedShown','1');restrictedPopup(u)}
+let unseen=state.requests.find(r=>r.byId===u.id&&r.status!=='pending'&&!r.seenByPartner);if(unseen){unseen.seenByPartner=true;save();requestResultPopup(unseen)}}
+function go(t){tab=t;render();scrollTo(0,0)}
+function homeView(){let m=today().slice(0,7),t=totals(monthEntries(m)),b=balances(),todaySales=state.entries.filter(e=>e.date===today()&&e.kind==='income').reduce((a,e)=>a+e.total,0);
+return `<section class="heroWrap" id="heroWrap">
+<div class="hero"><small>${new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'})} Profit</small><div class="big">${money(t.profit)}</div><div class="heroGrid"><div><span>Income</span><b>${money(t.inc)}</b></div><div><span>Expense</span><b>${money(t.exp)}</b></div><div><span>Today Sales</span><b>${money(todaySales)}</b></div></div></div>
+<div class="hero"><small>Daily Sales Widget • Last 7 Days</small>${barsView()}</div>
+<div class="hero"><small>Calendar • Daily Sales</small>${calendarView(m)}</div></section>
+<div class="dots"><i class="on"></i><i></i><i></i></div>
+<div class="grid2"><div class="card"><small>Sales Credit</small><div class="amt">${money(credit('sales'))}</div><div class="sub">Customers pending</div></div>
+<div class="card"><small>Purchase Credit</small><div class="amt">${money(credit('purchase'))}</div><div class="sub">Suppliers payable</div></div>
+<div class="card"><small>Cash Balance</small><div class="amt">${money(b.cash)}</div><div class="sub">Received − Paid</div></div>
+<div class="card"><small>UPI Balance</small><div class="amt">${money(b.upi)}</div><div class="sub">Received − Paid</div></div></div>
+<div class="secHead"><h2>Transactions</h2><button class="pillbtn ghost" onclick="go('ledger')">View all</button></div>${grouped(state.entries.slice().sort((a,b)=>b.createdAt-a.createdAt).slice(0,12))}`}
+function barsView(){let days=[...Array(7)].map((_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);let ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return{ds,label:d.toLocaleDateString('en-IN',{weekday:'short'}),v:state.entries.filter(e=>e.date===ds&&e.kind==='income').reduce((a,e)=>a+e.total,0)}});
+let max=Math.max(...days.map(d=>d.v),1);return `<div class="bars">${days.map((d,i)=>`<div class="barCol"><b>${d.v?money(d.v):''}</b><div class="bar ${i===6?'today':d.v===max?'max':''}" style="height:${Math.max(5,d.v/max*78)}px"></div>${d.label}</div>`).join('')}</div>`}
+function calendarView(m){let [y,mo]=m.split('-').map(Number),first=new Date(y,mo-1,1),days=new Date(y,mo,0).getDate(),cells=['S','M','T','W','T','F','S'].map(x=>`<div class="head">${x}</div>`);
+for(let i=0;i<first.getDay();i++)cells.push('<div></div>');
+for(let d=1;d<=days;d++){let ds=`${m}-${String(d).padStart(2,'0')}`,v=state.entries.filter(e=>e.date===ds&&e.kind==='income').reduce((a,e)=>a+e.total,0),due=state.entries.some(e=>e.due===ds&&e.status==='pending');
+cells.push(`<div class="${ds===today()?'today':''} ${due?'due':''}" onclick="dayView('${ds}')"><b>${d}</b>${v?money(v):'&nbsp;'}</div>`)}
+return `<div class="cal">${cells.join('')}</div>`}
+function dayView(ds){sheet(`<div class="sheetHead"><h2>${fmtDate(ds)}</h2><button class="x" onclick="closeSheet()">×</button></div>${grouped(state.entries.filter(e=>e.date===ds))}`)}
+function ledgerView(){let list=state.entries.filter(e=>(filter==='all'||e.kind===filter||(filter==='credit'&&e.type.includes('Credit')&&e.status==='pending'))&&(catFilter==='All'||e.category===catFilter)&&JSON.stringify(e).toLowerCase().includes(search.toLowerCase()));
+return `<div class="secHead"><h2>Ledger</h2>${isAdmin()?`<button class="pillbtn" onclick="openEntryForm('income')">+ Add</button>`:''}</div>
+<input placeholder="Search customer, supplier, note…" value="${esc(search)}" oninput="search=this.value;render();let i=document.querySelector('input');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
+<div class="pills" style="margin-top:10px">${['all','income','expense','credit'].map(f=>`<button class="pill ${filter===f?'on':''}" onclick="filter='${f}';render()">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}</div>
+<div class="pills">${['All',...state.categories.map(c=>c.name)].map(c=>`<button class="pill ${catFilter===c?'on':''}" onclick="catFilter='${esc(c)}';render()">${esc(c)}</button>`).join('')}</div>${grouped(list)}`}
+function reportView(){let list=monthEntries(reportMonth),t=totals(list),cats=state.categories.map(c=>[c.name,list.filter(e=>e.kind==='expense'&&e.category===c.name).reduce((a,e)=>a+e.total,0)]);
+return `<div class="secHead"><h2>Reports</h2><button class="pillbtn" onclick="downloadReport()">Download</button></div>
+<input type="month" value="${reportMonth}" onchange="reportMonth=this.value;render()">
+<div class="grid2"><div class="card"><small>Income</small><div class="amt">${money(t.inc)}</div></div><div class="card"><small>Expense</small><div class="amt">${money(t.exp)}</div></div>
+<div class="card"><small>Profit</small><div class="amt">${money(t.profit)}</div></div><div class="card"><small>Sales Credit Pending</small><div class="amt">${money(credit('sales'))}</div></div>
+<div class="card"><small>Purchase Credit Pending</small><div class="amt">${money(credit('purchase'))}</div></div><div class="card"><small>Entries</small><div class="amt">${list.length}</div></div></div>
+<div class="secHead"><h2>Expense Categories</h2></div><div class="txList">${cats.map(([n,v],i)=>`<div class="tx exp">${tile(state.categories[i].icon,state.categories[i].cls)}<span class="txMain"><b>${esc(n)}</b><span>${reportMonth}</span></span><span class="txAmt">${money(v)}</span></div>`).join('')}</div>`}
+function usersView(){let u=me();if(!isAdmin())return `<div class="card"><small>Partner Profile</small><div class="amt">${esc(u.name)}</div><div class="sub">Reports only access${u.restricted?` • Restricted by ${esc(u.restrictedBy||'Admin')}`:''}</div></div>
+<div class="secHead"><h2>My Entry Requests</h2></div>${state.requests.filter(r=>r.byId===u.id).map(reqRow).join('')||'<div class="empty">Requests onnum illa.</div>'}`;
+return `<div class="secHead"><h2>Users & Access</h2><button class="pillbtn" onclick="openUserForm()">+ Invite</button></div>
+<p style="color:#648173;font-size:13px">Maximum 2 Admins full control. Partners reports only; partner entry admin approve cheythaal mathram ledger-il varum.</p>
+${state.users.map(x=>`<div class="userRow"><span class="avatar">${esc(x.name[0]||'?')}</span><main><b>${esc(x.name)}</b><span>@${esc(x.username)} • ${x.role==='admin'?'Admin • Full control':'Partner • Reports only'}${x.disabled?' • Disabled':''}${x.restricted?` • Restricted by ${esc(x.restrictedBy)}`:''}</span></main>
+${x.id!==u.id?`<button class="mini" onclick="toggleRestrict('${x.id}')">${x.restricted?'Allow':'Restrict'}</button><button class="mini red" onclick="toggleDisable('${x.id}')">${x.disabled?'Enable':'Disable'}</button>`:''}</div>`).join('')}
+<div class="secHead"><h2>Settings & Backup</h2></div><div class="card"><div class="rowBtns"><button class="ghost" onclick="exportData()">Export Backup</button><button class="ghost" onclick="document.getElementById('imp').click()">Import Backup</button></div>
+<input id="imp" type="file" accept="application/json" hidden onchange="importData(this)"><p style="color:#648173;font-size:13px">Data ee phone/browser-il aanu. Regular export backup edukku. Multi-phone secure sync-inu backend setup vere venam.</p></div>
+<div class="secHead"><h2>History</h2></div><div class="txList">${state.audit.slice(0,20).map(a=>`<div class="tx">${tile('clock','g6')}<span class="txMain"><b>${esc(a.action)}</b><span>${esc(a.detail)} • ${esc(a.by)}</span></span></div>`).join('')||'<div class="empty">History illa.</div>'}</div>`}
+function sheet(html){closeSheet();let d=document.createElement('div');d.className='sheetBg';d.id='sheetBg';d.innerHTML=`<div class="sheet">${html}</div>`;d.onclick=e=>{if(e.target===d)closeSheet()};document.body.append(d)}
+function closeSheet(){$('#sheetBg')?.remove()}
+function openPlus(){sheet(`<div class="sheetHead"><h2>${isAdmin()?'Add Entry':'Request Entry'}</h2><button class="x" onclick="closeSheet()">×</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;background:#fff;border:1px solid #ecd28a;border-radius:22px;padding:8px">
+<button class="choice" onclick="openEntryForm('income')">${tile('receipt','g1')}<b>Income</b><span>Sales / Credit</span></button>
+<button class="choice on" onclick="openEntryForm('expense')">${tile('bag','g3')}<b>Expense</b><span>Purchase / Credit</span></button>
+<button class="choice" onclick="openApprovals()">${tile('check','g2')}<b>${isAdmin()?'Approvals':'Requests'}</b><span>${state.requests.filter(r=>r.status==='pending').length} pending</span></button></div>
+${isAdmin()?'':'<p style="color:#648173">Partner entry direct save aavilla. Admin approval kazhinjaal mathram ledger-il varum.</p>'}`)}
+let form={};
+function openEntryForm(kind,edit){form=edit?{...edit}:{kind,type:kind==='income'?'sales':'purchase',category:'Medicine',cash:'',upi:'',total:0,date:today(),party:'',due:'',note:''};drawForm()}
+function drawForm(){let inc=form.kind==='income',creditType=form.type.includes('Credit');
+sheet(`<div class="sheetHead"><h2>${form.id?'Edit':isAdmin()?'Add':'Request'} ${inc?'Income':'Expense'}</h2><button class="x" onclick="closeSheet()">×</button></div>
+<div class="label">${inc?'Income Type':'Expense Type'}</div><div class="seg">
+<button class="choice ${!creditType?'on':''}" onclick="form.type='${inc?'sales':'purchase'}';drawForm()">${tile(inc?'receipt':'bag','g1')}<b>${inc?'Sales':'Purchase'}</b><span>Cash / UPI received</span></button>
+<button class="choice ${creditType?'on':''}" onclick="form.type='${inc?'salesCredit':'purchaseCredit'}';drawForm()">${tile('clock','g2')}<b>${inc?'Sales Credit':'Purchase Credit'}</b><span>Pending credit</span></button></div>
+${!inc?`<div class="label" style="display:flex;justify-content:space-between;align-items:center">Category <button class="mini" onclick="openCategoryForm()">+ Add category</button></div>
+<div class="catGrid">${state.categories.map(c=>`<button class="cat ${form.category===c.name?'on':''}" onclick="form.category='${esc(c.name)}';drawForm()">${tile(c.icon,c.cls)}${esc(c.name)}</button>`).join('')}</div>`:''}
+${creditType?`<div class="label">${inc?'Customer Name':'Supplier Name'}</div><input id="party" value="${esc(form.party)}" placeholder="${inc?'Customer':'Supplier'} name">
+<div class="label">Credit Amount</div><input id="creditAmt" type="number" inputmode="decimal" value="${form.total||''}" placeholder="₹ Amount">
+<div class="label">Due Date</div><input id="due" type="date" value="${form.due||''}">`:
+`<div class="label">Cash + UPI Amount</div><div class="split"><div><small>Cash</small><input id="cash" type="number" inputmode="decimal" value="${form.cash||''}" placeholder="₹ Cash" oninput="updTotal()"></div><div class="plusSign">+</div><div><small>UPI</small><input id="upi" type="number" inputmode="decimal" value="${form.upi||''}" placeholder="₹ UPI" oninput="updTotal()"></div></div>
+<div class="totalStrip" id="totalStrip"></div>`}
+<div class="label">Date</div><input id="date" type="date" value="${form.date}">
+<div class="label">Note</div><input id="note" value="${esc(form.note)}" placeholder="Optional note">
+<button class="save" id="saveBtn" onclick="saveEntry()"></button>
+${form.id&&isAdmin()?`<button class="save danger" onclick="deleteEntry('${form.id}')">Delete Entry</button>`:''}`);updTotal()}
+function updTotal(){let c=+($('#cash')?.value||0),u=+($('#upi')?.value||0),ca=+($('#creditAmt')?.value||0),total=form.type.includes('Credit')?ca:c+u;
+if($('#totalStrip'))$('#totalStrip').innerHTML=`Total ${money(c)} + ${money(u)} = <b>${money(total)}</b>`;
+if($('#saveBtn'))$('#saveBtn').textContent=`${isAdmin()?'Save':'Send Request'} ${form.kind==='income'?'Income':'Expense'} • ${money(total)}`}
+document.addEventListener('input',e=>{if(e.target.id==='creditAmt')updTotal()});
+function collectForm(){form.date=$('#date').value||today();form.note=$('#note').value.trim();
+if(form.type.includes('Credit')){form.party=$('#party').value.trim();form.due=$('#due').value;form.total=+$('#creditAmt').value||0;form.cash=0;form.upi=0}
+else{form.cash=+$('#cash').value||0;form.upi=+$('#upi').value||0;form.total=form.cash+form.upi;form.party='';form.due=''}return form}
+function saveEntry(){collectForm();if(form.total<=0)return toast('Amount add cheyyu bro');if(form.type.includes('Credit')&&!form.party)return toast(form.kind==='income'?'Customer name venam':'Supplier name venam');
+if(!isAdmin()){state.requests.unshift({id:uid(),entry:{...form,id:undefined},byId:me().id,by:me().name,status:'pending',createdAt:Date.now()});audit('Entry requested',`${form.type} ${money(form.total)}`);save();closeSheet();render();return toast('Admin approval pending')}
+if(form.id){let i=state.entries.findIndex(e=>e.id===form.id);state.entries[i]={...state.entries[i],...form};audit('Entry edited',money(form.total))}
+else{state.entries.unshift({...form,id:uid(),createdAt:Date.now(),createdBy:me().name,status:form.type.includes('Credit')?'pending':'done',settledCash:0,settledUpi:0,settledTotal:0});audit('Entry added',`${form.type} ${money(form.total)}`)}
+save();closeSheet();render();toast('Saved ✓')}
+function openEntry(id){let e=state.entries.find(x=>x.id===id);if(!e)return;let m=entryMeta(e),remain=e.total-(e.settledTotal||0);
+sheet(`<div class="sheetHead"><h2>${m[0]}</h2><button class="x" onclick="closeSheet()">×</button></div>
+<div class="card"><small>${fmtDate(e.date)} ${e.category?'• '+esc(e.category):''}</small><div class="amt">${money(e.total)}</div><div class="sub">${esc(e.party||e.note||m[3])}${e.due?' • Due '+fmtDate(e.due):''}</div>
+<div class="sub">Cash ${money(e.cash)} • UPI ${money(e.upi)}${e.settledTotal?` • Settled ${money(e.settledTotal)}`:''}</div></div>
+${isAdmin()&&e.type.includes('Credit')&&e.status==='pending'?`<div class="label">Settle Cash + UPI</div><div class="split"><input id="sCash" type="number" placeholder="₹ Cash"><div class="plusSign">+</div><input id="sUpi" type="number" placeholder="₹ UPI"></div>
+<div class="totalStrip">Pending <b>${money(remain)}</b></div><button class="save" onclick="settle('${e.id}')">Settle Credit</button>`:''}
+${isAdmin()?`<button class="save ghost" onclick='openEntryForm("${e.kind}",${JSON.stringify(e).replace(/'/g,"\\'")})'>Edit Entry</button>`:''}`)}
+function settle(id){let e=state.entries.find(x=>x.id===id),c=+$('#sCash').value||0,u=+$('#sUpi').value||0,remain=e.total-(e.settledTotal||0);
+if(c+u<=0||c+u>remain)return toast('Settle amount check cheyyu');e.settledCash=(e.settledCash||0)+c;e.settledUpi=(e.settledUpi||0)+u;e.settledTotal=(e.settledTotal||0)+c+u;if(e.settledTotal>=e.total)e.status='settled';
+audit('Credit settled',`${e.party} ${money(c+u)}`);save();closeSheet();render();toast('Settled ✓')}
+function deleteEntry(id){if(!confirm('Ee entry delete cheyyano?'))return;state.entries=state.entries.filter(e=>e.id!==id);audit('Entry deleted',id);save();closeSheet();render();toast('Deleted')}
+function openCategoryForm(){sheet(`<div class="sheetHead"><h2>Add Category</h2><button class="x" onclick="drawForm()">×</button></div>
+<div class="label">Category Name</div><input id="catName" placeholder="Example: Baby Care"><div class="label">Icon</div>
+<div class="catGrid">${[['pill','g1'],['leaf','g6'],['spark','g5'],['box','g4']].map((x,i)=>`<button class="cat ${i===0?'on':''}" onclick="document.querySelectorAll('.cat').forEach(c=>c.classList.remove('on'));this.classList.add('on');window._catIcon='${x[0]}';window._catCls='${x[1]}'">${tile(x[0],x[1])}${x[0]}</button>`).join('')}</div>
+<button class="save" onclick="saveCategory()">Save Category</button>`);window._catIcon='pill';window._catCls='g1'}
+function saveCategory(){let n=$('#catName').value.trim();if(!n)return toast('Name venam');if(state.categories.some(c=>c.name.toLowerCase()===n.toLowerCase()))return toast('Category already und');
+state.categories.push({name:n,icon:window._catIcon,cls:window._catCls});form.category=n;save();drawForm();toast('Category added ✓')}
+function reqRow(r){let e=r.entry;return `<div class="userRow">${tile(e.kind==='income'?'receipt':'bag',e.kind==='income'?'g1':'g3')}<main><b>${esc(e.type)} • ${money(e.total)}</b><span>${esc(r.by)} • ${fmtDate(e.date)} • ${r.status}${r.decidedBy?' by '+esc(r.decidedBy):''}</span></main></div>`}
+function openApprovals(){let list=isAdmin()?state.requests:state.requests.filter(r=>r.byId===me().id);
+sheet(`<div class="sheetHead"><h2>${isAdmin()?'Admin Approvals':'My Requests'}</h2><button class="x" onclick="closeSheet()">×</button></div>
+${list.map(r=>`<div class="card" style="margin-bottom:10px"><b>${esc(r.entry.type)} • ${money(r.entry.total)}</b><div class="sub">${esc(r.by)} • ${fmtDate(r.entry.date)} ${r.entry.party?'• '+esc(r.entry.party):''}</div><div class="sub">Status: ${r.status}${r.decidedBy?' • '+esc(r.decidedBy):''}</div>
+${isAdmin()&&r.status==='pending'?`<div class="rowBtns" style="margin-top:10px"><button class="pillbtn" onclick="decide('${r.id}',true)">Approve</button><button class="danger" onclick="decide('${r.id}',false)">Reject</button></div>`:''}</div>`).join('')||'<div class="empty">Requests onnum illa.</div>'}`)}
+function decide(id,ok){let r=state.requests.find(x=>x.id===id);r.status=ok?'approved':'rejected';r.decidedBy=me().name;r.decidedAt=new Date().toISOString();r.seenByPartner=false;
+if(ok)state.entries.unshift({...r.entry,id:uid(),createdAt:Date.now(),createdBy:r.by,approvedBy:me().name,status:r.entry.type.includes('Credit')?'pending':'done',settledCash:0,settledUpi:0,settledTotal:0});
+audit(ok?'Entry approved':'Entry rejected',`${r.by} ${money(r.entry.total)}`);save();openApprovals();render();toast(ok?'Approved ✓':'Rejected')}
+function restrictedPopup(u){sheet(`<div style="text-align:center;padding:8px"><div style="display:grid;place-items:center">${tile('lock','g2')}</div><h2 style="color:#064e3b">Access Restricted</h2>
+<p>Restricted by <b>${esc(u.restrictedBy||'Admin')}</b>${u.restrictedAt?`<br>${new Date(u.restrictedAt).toLocaleString('en-IN')}`:''}</p><p style="color:#648173">Ninakku Reports only access aanu. Entry admin approval kazhinjaal mathram ledger-il varum.</p>
+<button class="save" onclick="closeSheet();go('reports')">View Reports Only</button><button class="save ghost" onclick="closeSheet();openEntryForm('income')">Request Entry Approval</button></div>`)}
+function requestResultPopup(r){sheet(`<div style="text-align:center;padding:8px"><div style="display:grid;place-items:center">${tile(r.status==='approved'?'check':'lock',r.status==='approved'?'g1':'g5')}</div>
+<h2 style="color:#064e3b">Entry ${r.status==='approved'?'Approved':'Rejected'}</h2><p>${r.status==='approved'?'Approved':'Rejected'} by <b>${esc(r.decidedBy||'Admin')}</b><br>${esc(r.entry.type)} • ${money(r.entry.total)}</p>
+<button class="save" onclick="closeSheet()">OK</button></div>`)}
+function openUserForm(){sheet(`<div class="sheetHead"><h2>Invite User</h2><button class="x" onclick="closeSheet()">×</button></div>
+<div class="label">Name</div><input id="uName"><div class="label">Username</div><input id="uUser" autocapitalize="none">
+<div class="label">Temporary PIN</div><input id="uPin" type="password" inputmode="numeric" maxlength="8">
+<div class="label">Role</div><select id="uRole"><option value="partner">Partner • Reports only</option><option value="admin">Admin • Full control</option></select>
+<button class="save" onclick="saveUser()">Create User</button>`)}
+async function saveUser(){let name=$('#uName').value.trim(),username=$('#uUser').value.trim().toLowerCase(),pin=$('#uPin').value,role=$('#uRole').value;
+if(!name||!username||pin.length<4)return toast('Name, username, 4+ PIN venam');if(state.users.some(u=>u.username===username))return toast('Username already und');
+if(role==='admin'&&state.users.filter(u=>u.role==='admin'&&!u.disabled).length>=2)return toast('Maximum 2 Admins mathram');
+state.users.push({id:uid(),name,username,role,pinHash:await hash(pin),restricted:role==='partner',restrictedBy:me().name,restrictedAt:new Date().toISOString()});
+audit('User created',`${name} ${role}`);save();closeSheet();render();toast('User created ✓')}
+function toggleRestrict(id){let u=state.users.find(x=>x.id===id);u.restricted=!u.restricted;u.restrictedBy=me().name;u.restrictedAt=new Date().toISOString();audit(u.restricted?'User restricted':'User allowed',u.name);save();render()}
+function toggleDisable(id){let u=state.users.find(x=>x.id===id);u.disabled=!u.disabled;audit(u.disabled?'User disabled':'User enabled',u.name);save();render()}
+function setupView(){$('#root').innerHTML=`<div class="login"><div class="loginCard"><img src="dawa-logo.png"><h1>DAWA</h1><p>PHARMACY & COSMETICS</p>
+<form onsubmit="setupAdmin(event)"><div class="label">Admin Name</div><input id="sName" required><div class="label">Username</div><input id="sUser" required autocapitalize="none">
+<div class="label">Create PIN</div><input id="sPin" type="password" inputmode="numeric" minlength="4" maxlength="8" required>
+<button class="save">Create Admin & Start</button></form><p style="letter-spacing:0;text-transform:none">First admin setup. Second admin + partners inside Users-il add cheyyam.</p></div></div>`}
+async function setupAdmin(e){e.preventDefault();let u={id:uid(),name:$('#sName').value.trim(),username:$('#sUser').value.trim().toLowerCase(),role:'admin',pinHash:await hash($('#sPin').value)};
+state.users=[u];session={id:u.id};localStorage.setItem(SES,JSON.stringify(session));save();render()}
+function loginView(){$('#root').innerHTML=`<div class="login"><div class="loginCard"><img src="dawa-logo.png"><h1>DAWA</h1><p>PHARMACY & COSMETICS</p>
+<form onsubmit="login(event)"><div class="label">Username</div><input id="lUser" required autocapitalize="none"><div class="label">PIN</div><input id="lPin" type="password" inputmode="numeric" required>
+<button class="save">Login</button></form><p style="letter-spacing:0;text-transform:none">Admin full control • Partner reports only</p></div></div>`}
+async function login(e){e.preventDefault();let u=state.users.find(x=>x.username===$('#lUser').value.trim().toLowerCase()&&!x.disabled);
+if(!u||u.pinHash!==await hash($('#lPin').value))return toast('Username / PIN wrong');session={id:u.id};localStorage.setItem(SES,JSON.stringify(session));sessionStorage.removeItem('dawaRestrictedShown');render()}
+function logout(){session=null;localStorage.removeItem(SES);render()}
+function download(name,text,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportData(){download('dawa-pharmacy-backup.json',JSON.stringify(state,null,2),'application/json')}
+function importData(input){let f=input.files[0];if(!f)return;f.text().then(t=>{let s=JSON.parse(t);if(!Array.isArray(s.users)||!Array.isArray(s.entries))throw 0;if(!confirm('Current data replace cheythu backup import cheyyano?'))return;state=Object.assign(defaults(),s);save();render();toast('Backup imported ✓')}).catch(()=>toast('Backup file correct alla'))}
+function downloadReport(){let rows=[['Date','Type','Category','Party','Cash','UPI','Total','Status'],...monthEntries(reportMonth).map(e=>[e.date,e.type,e.category||'',e.party||'',e.cash,e.upi,e.total,e.status])];
+download(`dawa-report-${reportMonth}.csv`,rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv')}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=1').catch(()=>{});
+render();
+</script></body></html>
