@@ -1,131 +1,132 @@
 <!doctype html>
-<!-- DAWA Pharmacy & Cosmetics APP_VERSION:7 -->
+<!-- DAWA Pharmacy & Cosmetics APP_VERSION:9 -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#064e3b"><title>DAWA Pharmacy & Cosmetics</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;color:#12352a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;color:#12352a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:13.5px;line-height:1.4}
 body{max-width:520px;margin:auto;min-height:100dvh;background:linear-gradient(180deg,rgba(233,247,238,.96),rgba(248,252,248,.97) 34%,rgba(240,249,242,.97)),url('shop-bg.jpg') center top/cover fixed no-repeat;box-shadow:0 0 60px #064e3b26}
 button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;background:none;color:inherit}
-input,select,textarea{width:100%;border:1px solid #cfe5d6;background:#fff;border-radius:14px;padding:12px 13px;outline:none;color:#12352a;font-size:16px}
-input:focus,select:focus,textarea:focus{border-color:#0b6b4a;box-shadow:0 0 0 3px #0b6b4a1c}
-#app{padding:calc(env(safe-area-inset-top) + 10px) 14px 86px}
-.top{display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #d9ae3f;background:#fff;flex:0 0 auto}
-.brand{flex:1;min-width:0}.brand h1{font-family:Georgia,'Times New Roman',serif;font-size:21px;letter-spacing:.04em;margin:0;color:#064e3b;line-height:1;font-weight:700}
+input,select,textarea{width:100%;min-height:42px;border:1px solid #cfe5d6;background:#fff;border-radius:10px;padding:9px;outline:none;color:#12352a;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid #0b6b4a;outline-offset:1px;border-color:#0b6b4a}
+#app{padding:calc(env(safe-area-inset-top) + 10px) 11px 86px}
+.top{display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #d9ae3f;background:#fff;flex:0 0 auto}
+.brand{flex:1;min-width:0}.brand h1{font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:.04em;margin:0;color:#064e3b;line-height:1;font-weight:700}
 .brand p{margin:2px 0 0;font-size:8.5px;letter-spacing:.13em;font-weight:700;color:#5b7a6a;white-space:nowrap}
-.goldline{height:2px;background:linear-gradient(90deg,#c99b2f,#e8c96a);border-radius:9px;margin:7px 0 10px}
-.iconbtn{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #d8ecdf;display:grid;place-items:center;position:relative;color:#064e3b;flex:0 0 auto}
+.goldline{height:2px;background:linear-gradient(90deg,#c99b2f,#e8c96a);border-radius:9px;margin:7px 0 8px}
+.iconbtn{width:36px;height:36px;box-shadow:0 2px 10px rgba(60,80,50,.07);border-radius:50%;background:#fff;border:1px solid #d8ecdf;display:grid;place-items:center;position:relative;color:#064e3b;flex:0 0 auto}
 .iconbtn svg{width:17px;height:17px}.badge{position:absolute;top:-5px;right:-5px;background:#c0392b;color:#fff;border-radius:99px;min-width:19px;height:19px;font-size:11px;display:grid;place-items:center;padding:0 4px;font-weight:800}
-.stepPill{background:#dff2e5;color:#315f4e;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:800;white-space:nowrap}
-.heroWrap{display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:9px;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+.stepPill{background:#dff2e5;color:#315f4e;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.heroWrap{display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:9px;scrollbar-width:none;scroll-padding:0 14px;margin:0 -11px;padding:0 14px}
 .heroWrap::-webkit-scrollbar{display:none}
-.hero{flex:0 0 calc(100% - 13px);min-width:0;height:172px;scroll-snap-align:start;background:linear-gradient(150deg,#043d2e,#064e3b 58%,#0a5c42);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 20px #064e3b2b;display:flex;flex-direction:column}
+.hero{flex:0 0 calc(100% - 13px);min-width:0;height:148px;scroll-snap-align:start;background:linear-gradient(150deg,#043d2e,#064e3b 58%,#0a5c42);color:#fff;border-radius:16px;padding:12px;box-shadow:0 8px 20px #064e3b2b;display:flex;flex-direction:column}
 .heroTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .hero small{color:#f0d48a;font-weight:800;font-size:11.5px}
-.onTrack{background:#ffffff26;color:#eafff2;border-radius:99px;padding:4px 9px;font-size:10.5px;font-weight:800}
-.hero .big{font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;margin:6px 0 10px;line-height:1}
+.onTrack{background:#ffffff26;color:#eafff2;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.hero .big{font-family:Georgia,'Times New Roman',serif;font-size:27px;font-weight:700;margin:5px 0 8px;line-height:1.1;letter-spacing:-.5px}
 .heroGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.heroGrid{margin-top:auto}.heroGrid span{display:block;font-size:10.5px;color:#cdeedd;margin-bottom:2px}.heroGrid b{font-size:13px;white-space:nowrap}.heroGrid .gold{color:#f0d48a}
-.hero.white{background:#fff;color:#12352a;border:1px solid #d8ecdf;box-shadow:0 8px 22px #064e3b14}
-.hero.white small{color:#064e3b;font-size:12px}.avgPill{background:#dff2e5;color:#315f4e;border-radius:99px;padding:4px 8px;font-size:10.5px;font-weight:800}
-.widgetToday{font-size:16px;font-weight:900;color:#12352a;margin:5px 0 0}
-.dots{display:flex;justify-content:center;gap:5px;margin:6px}.dots i{width:7px;height:7px;border-radius:99px;background:#b9d8c5}.dots i.on{width:20px;background:#d9ae3f}
+.heroGrid{margin-top:auto;padding-top:9px;border-top:1px solid rgba(255,255,255,.18)}.heroGrid span{display:block;font-size:10.5px;color:#cdeedd;margin-bottom:2px}.heroGrid b{font-size:13px;white-space:nowrap}.heroGrid .gold{color:#f0d48a}
+.hero.white{background:#fff;color:#12352a;border:1px solid #d8ecdf;box-shadow:0 2px 10px rgba(60,80,50,.07);padding:10px 11px}
+.hero.white small{color:#064e3b;font-size:12px}.avgPill{background:#dff2e5;color:#315f4e;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.widgetToday{font-size:20px;font-weight:900;letter-spacing:-.5px;color:#12352a;margin:3px 0 0}
+.dots{display:flex;justify-content:center;gap:6px;padding:5px 0 1px}.dots i{width:8px;height:8px;border-radius:99px;background:#b9d8c5}.dots i.on{width:22px;background:#d9ae3f}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-.card{background:#fff;border:1px solid #d8ecdf;border-radius:14px;padding:10px;box-shadow:0 4px 12px #064e3b0d}
-.cardHead{display:flex;align-items:center;gap:7px}.cardHead small{color:#12352a;font-weight:800;font-size:11.5px;line-height:1.25}
-.card .amt{font-size:17px;font-weight:900;margin-top:7px;color:#12352a}.card .sub{font-size:11px;color:#718a7e;margin-top:3px;line-height:1.4}
-.secHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 1px 7px}
-.secHead h2{font-size:14px;margin:0;color:#12352a}
-.pillbtn{background:#064e3b;color:#fff;border-radius:99px;padding:5px 11px;font-weight:800;font-size:11px}
+.card{background:#fff;border:1px solid #d8ecdf;border-radius:13px;padding:10px;box-shadow:0 2px 10px rgba(60,80,50,.07)}
+.cardHead{display:flex;align-items:center;gap:8px}.cardHead .tile{width:30px;height:30px;border-radius:9px}.cardHead .tile svg{width:17px;height:17px}.cardHead small{color:#12352a;font-weight:800;font-size:11.5px;line-height:1.25}
+.card .amt{font-size:16px;font-weight:900;margin-top:5px;color:#12352a}.card .sub{font-size:11px;color:#718a7e;margin-top:3px;line-height:1.4}
+.secHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px}
+.secHead h2{font-size:16px;margin:0;color:#12352a;white-space:nowrap}
+.pillbtn{background:#064e3b;color:#fff;border-radius:99px;min-height:30px;padding:4px 12px;font-weight:800;font-size:11.5px}
 .ghost{background:#fff;color:#064e3b;border:1px solid #cfe5d6}
-.pills{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
-.pill{white-space:nowrap;background:#fff;border:1px solid #cfe5d6;color:#315f4e;border-radius:99px;padding:5px 11px;font-weight:800;font-size:11.5px}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;margin:2px 0 4px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;background:#fff;border:1px solid #cfe5d6;color:#315f4e;border-radius:99px;min-height:32px;padding:5px 13px;font-weight:700;font-size:12px}
 .pill.on{background:#064e3b;color:#fff;border-color:#064e3b}
-.groupDate{display:flex;justify-content:space-between;color:#718a7e;font-size:11.5px;font-weight:800;margin:10px 2px 5px}
-.groupDate b{color:#12352a}
-.txList{background:#fff;border:1px solid #d8ecdf;border-radius:16px;box-shadow:0 4px 12px #064e3b0d;padding:5px 8px;overflow:hidden}
+.groupDate{display:flex;justify-content:space-between;align-items:baseline;gap:9px;color:#064e3b;font-size:12px;font-weight:800;margin:11px 2px 5px}
+.groupDate b{color:#718a7e;font-weight:800;white-space:nowrap}
+.txList{background:#fff;border:1px solid #d8ecdf;border-radius:13px;box-shadow:0 2px 10px rgba(60,80,50,.07);padding:5px 8px;overflow:hidden}
 .tx{display:flex;gap:9px;align-items:center;padding:7px 9px 7px 8px;position:relative;width:100%;text-align:left;background:#fdfaf0;border:0;border-radius:12px;color:#12352a;margin:3px 0}
 .tx:before{content:"";flex:0 0 4px;align-self:stretch;border-radius:99px;background:linear-gradient(180deg,#7fd6a8,#0b6b4a)}
 .tx.exp:before{background:linear-gradient(#f07167,#d64545)}.tx.credit:before{background:linear-gradient(#f2c94c,#d97706)}
-.tile{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:0 0 auto;box-shadow:inset 0 1px 0 #ffffff66}
+.tile{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:0 0 auto;box-shadow:0 3px 8px rgba(20,60,35,.16),inset 0 1px 0 rgba(255,255,255,.35)}
 .tile svg{width:18px;height:18px}
 .g1{background:linear-gradient(145deg,#22b573,#07875c)}.g2{background:linear-gradient(145deg,#f0a13c,#dd7f16)}
 .g3{background:linear-gradient(145deg,#3b82f6,#2563eb)}.g4{background:linear-gradient(145deg,#f0a13c,#dd7f16)}
 .g5{background:linear-gradient(145deg,#ec6aa5,#d94f8d)}.g6{background:linear-gradient(145deg,#14b8a6,#0f766e)}
 .txMain{flex:1;min-width:0}.txMain b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
-.txMain span{display:block;font-size:11px;color:#718a7e;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txMain span{display:block;font-size:11.5px;color:#718a7e;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .txAmt{text-align:right;font-weight:900;font-size:13px;white-space:nowrap}.txAmt span{display:block;font-size:10px;color:#718a7e;font-weight:700;margin-top:2px}
 .pos{color:#07875c}.neg{color:#d64545}.creditAmt{color:#d97706}
-.empty{background:#fff;border:1px dashed #b9d8c5;border-radius:14px;padding:14px;font-size:12.5px;text-align:center;color:#648173}
-.barsWrap{position:relative;margin-top:6px}.avgLine{position:absolute;left:0;right:0;border-top:2px dashed #d9ae3f;z-index:2;pointer-events:none}
-.avgLine span{position:absolute;left:0;top:-15px;font-size:10px;color:#b7791f;font-weight:800}
-.bars{display:flex;align-items:end;gap:7px;height:86px;padding-top:13px}
+.empty{background:#fff;border:1px dashed #b9d8c5;border-radius:13px;padding:12px;font-size:12.5px;text-align:center;color:#648173}
+.barsWrap{position:relative;margin-top:4px}.avgLine{position:absolute;left:0;right:0;border-top:2px dashed #d9ae3f;z-index:2;pointer-events:none}
+.avgLine span{position:absolute;right:0;top:-15px;font-size:9.5px;color:#a07c1e;font-weight:800}
+.bars{display:flex;align-items:end;gap:4px;height:72px;padding-top:12px}
 .barCol{flex:1;text-align:center;font-size:11px;color:#718a7e;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.bar{width:100%;max-width:30px;border-radius:7px 7px 3px 3px;background:#a9dcc0;min-height:6px;margin-bottom:6px}
+.bar{width:64%;max-width:34px;border-radius:7px;background:#a9dcc0;min-height:6px;margin-bottom:6px}
 .bar.today{background:#e3b93e}.bar.max{background:#064e3b}
-.calHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.calHead h3{font-family:Georgia,serif;color:#064e3b;font-size:15px;margin:0}.calHead button{color:#064e3b;font-size:20px;font-weight:900;padding:2px 8px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;flex:1}
-.cal div{text-align:center;font-size:8px;color:#8aa79a;padding:1px 0;border-radius:7px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.cal b{display:block;font-size:10.5px;line-height:1.15;color:#12352a}.cal .head{color:#718a7e;font-weight:900;aspect-ratio:auto}
+.calHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.calHead h3{font-family:Georgia,serif;color:#064e3b;font-size:13px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.calHead button{color:#064e3b;font-size:17px;font-weight:800;padding:2px 6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;flex:1;margin-top:3px}
+.cal div{text-align:center;font-size:8.5px;font-weight:800;color:#8aa79a;padding:2px 1px;border-radius:7px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cal b{display:block;font-size:10.5px;line-height:1.15;color:#12352a}.cal .head{color:#718a7e;font-size:9.5px;font-weight:800;aspect-ratio:auto}
 .cal .today{background:#064e3b;outline:2px solid #d9ae3f;outline-offset:1px}.cal .today b{color:#fff}.cal .today span{color:#f0d48a}
 .cal .due{background:#fdf0d5}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);width:min(492px,calc(100% - 24px));background:#fffffffa;border:1px solid #d8ecdf;border-radius:24px;display:grid;grid-template-columns:1fr 1fr 52px 1fr 1fr;align-items:center;padding:5px 6px;box-shadow:0 12px 30px #064e3b20;z-index:30}
-.nav button{color:#8aa79a;font-size:10.5px;font-weight:800;padding:3px 2px}
-.nav button i{display:block;width:6px;height:6px;border-radius:50%;background:#c3d8ca;margin:0 auto 3px}
-.nav button.on{color:#064e3b}.nav button.on i{background:#064e3b}
-.plus{width:44px;height:44px;border-radius:50%;margin:-18px auto 0;background:radial-gradient(circle at 35% 30%,#1f7a45,#14532d 58%,#0b3d24);color:#fff;font-size:24px;font-weight:600;border:2px solid #d9ae3f;box-shadow:0 0 0 2px rgba(217,174,63,.28),0 0 18px rgba(217,174,63,.42),0 10px 24px rgba(11,61,36,.38);display:grid;place-items:center;padding:0!important}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);width:min(430px,calc(100% - 18px));height:52px;background:#fff;border:1px solid #d8ecdf;border-radius:999px;display:flex;align-items:center;padding:5px;box-shadow:0 8px 26px rgba(60,80,50,.16);z-index:30}
+.nav button{flex:1;height:42px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#718a7e;font-size:10.5px;font-weight:600;padding:0;min-width:0}
+.nav button .nic{display:grid;place-items:center}.nav button .nic svg{width:19px;height:19px}
+.nav button.on{background:#dff2e5;color:#064e3b;font-weight:800}
+.plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;margin:0;transform:translateY(-13px);background:radial-gradient(circle at 35% 30%,#1f7a45,#14532d 58%,#0b3d24);color:#fff;font-size:24px;font-weight:600;border:2px solid #d9ae3f;box-shadow:0 0 0 2px rgba(217,174,63,.28),0 0 18px rgba(217,174,63,.42),0 10px 24px rgba(11,61,36,.38);display:grid;place-items:center;padding:0!important}
 .sheetBg{position:fixed;inset:0;background:#03291d99;z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:#f7fcf8;width:min(520px,100%);max-height:96dvh;overflow:auto;border-radius:20px 20px 0 0;padding:13px 14px calc(env(safe-area-inset-bottom) + 18px)}
-.sheetHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.sheetHead h2{margin:0;color:#064e3b;font-size:16px}.x{width:30px;height:30px;border-radius:50%;background:#e5f5eb;color:#064e3b;font-size:20px;font-weight:900;flex:0 0 auto}
-.formTop{display:flex;align-items:center;gap:10px}.formTop .brand h1{font-size:20px;letter-spacing:0}
-.label{font-size:12px;font-weight:800;color:#315f4e;margin:11px 1px 6px}
+.sheet{background:#f7fcf8;width:min(520px,100%);max-height:92dvh;overflow-y:auto;border-radius:19px 19px 0 0;padding:0 12px calc(env(safe-area-inset-bottom) + 16px)}
+.sheetHead{position:sticky;top:0;background:#f7fcf8;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 6px;margin-bottom:4px}
+.sheetHead h2{margin:0;color:#064e3b;font-size:16px}.x{width:34px;height:34px;border-radius:50%;background:#dff2e5;border:1px solid #cfe5d6;color:#064e3b;font-size:15px;font-weight:800;display:grid;place-items:center;padding:0;flex:0 0 auto}
+.formTop{display:flex;align-items:center;gap:10px}.formTop .brand h1{font-size:19px;letter-spacing:0}
+.label{font-size:12px;font-weight:700;color:#315f4e;margin:10px 0 4px}
 .labelRow{display:flex;justify-content:space-between;align-items:center}
-.addCatBtn{background:#fff;border:1px solid #e3c878;color:#315f4e;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:800}
+.addCatBtn{background:#fff;border:1px solid #e3c878;color:#315f4e;border-radius:99px;min-height:30px;padding:4px 12px;font-size:11.5px;font-weight:800}
 .segPill{display:grid;grid-template-columns:1fr 1fr;background:#dff2e5;border-radius:99px;padding:4px;margin-top:4px}
-.segPill button{border-radius:99px;padding:8px;font-weight:800;color:#5b7a6a;font-size:13px}
+.segPill button{border-radius:99px;min-height:38px;padding:8px 11px;font-weight:700;color:#5b7a6a;font-size:13px}
 .segPill button.on{background:#064e3b;color:#fff;box-shadow:0 5px 14px #064e3b33}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.choice{position:relative;background:#fff;border:1.5px solid #d8ecdf;border-radius:14px;padding:10px 8px 9px;text-align:center;color:#12352a}
-.choice .tile{width:34px;height:34px;border-radius:11px;margin:0 auto}.choice .tile svg{width:18px;height:18px}
+.choice{position:relative;background:#fff;border:1.5px solid #d8ecdf;border-radius:13px;padding:8px 2px 7px;min-height:68px;text-align:center;color:#12352a}
+.choice .tile{width:36px;height:36px;border-radius:12px;margin:0 auto}.choice .tile svg{width:18px;height:18px}
 .choice.on{border-color:#0b6b4a;background:#e9f8ee;box-shadow:0 0 0 1px #0b6b4a}
 .choice.on.blue{border-color:#2563eb;background:#eef4ff;box-shadow:0 0 0 1px #2563eb}
-.choice .tick{position:absolute;top:9px;right:11px;color:#0b6b4a;font-weight:900}.choice.on.blue .tick{color:#2563eb}
-.choice b{display:block;margin-top:6px;font-size:13px}.choice span{display:block;font-size:10.5px;color:#8aa79a;margin-top:2px}
-.catGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cat{position:relative;background:#fff;border:1.5px solid #d8ecdf;border-radius:13px;padding:8px 10px;display:flex;align-items:center;gap:8px;text-align:left;font-size:12.5px;font-weight:800;color:#12352a;min-width:0}
-.cat .tile{width:34px;height:34px}.cat.on{border-color:#0b6b4a;background:#e9f8ee;box-shadow:0 0 0 1px #0b6b4a}
-.cat .tick{position:absolute;top:7px;right:9px;color:#0b6b4a;font-weight:900}
-.dateBox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8ecdf;border-radius:13px;padding:7px 10px}
+.choice .tick{position:absolute;top:6px;right:6px;color:#0b6b4a;font-weight:900}.choice.on.blue .tick{color:#2563eb}
+.choice b{display:block;margin-top:4px;font-size:12.5px}.choice span{display:block;font-size:10.5px;color:#8aa79a;margin-top:2px}
+.catGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.cat{position:relative;background:#fff;border:1.5px solid #d8ecdf;border-radius:13px;padding:8px 2px 7px;min-height:68px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:10.5px;font-weight:600;line-height:1.25;color:#12352a;min-width:0;overflow-wrap:break-word}
+.cat .tile{width:36px;height:36px;border-radius:12px}.cat.on{border-color:#0b6b4a;background:#e9f8ee;box-shadow:0 0 0 1px #0b6b4a}
+.cat .tick{position:absolute;top:6px;right:6px;width:19px;height:19px;border-radius:50%;background:#0b6b4a;color:#fff;font-size:12px;display:grid;place-items:center;color:#0b6b4a;font-weight:900}
+.dateBox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8ecdf;border-radius:11px;min-height:42px;padding:4px 9px}
 .dateBox input{border:0;padding:4px 0;font-weight:800;color:#12352a}.dateBox input:focus{box-shadow:none}
-.split{display:grid;grid-template-columns:1fr 18px 1fr;gap:7px;align-items:center}
+.split{display:grid;grid-template-columns:1fr 18px 1fr;gap:8px;align-items:center}
 .split .plusSign{text-align:center;font-size:19px;font-weight:900;color:#b7791f}
-.moneyBox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8ecdf;border-radius:13px;padding:8px 10px;min-width:0}
+.moneyBox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8ecdf;border-radius:11px;min-height:52px;padding:6px 9px;min-width:0}
 .moneyBox .tile{width:34px;height:34px;border-radius:11px}.moneyBox small{display:block;font-size:11px;color:#718a7e}
 .moneyBox input{border:0;padding:1px 0;font-weight:900;font-size:16px;min-width:0}.moneyBox input:focus{box-shadow:none}
-.totalStrip{margin-top:9px;background:#fff8df;border:1px solid #ecd28a;color:#7a5410;border-radius:99px;padding:8px 10px;text-align:center;font-size:12px}
+.totalStrip{margin-top:8px;background:#fff8df;border:1px solid #ecd28a;color:#7a5410;border-radius:11px;padding:8px 11px;text-align:center;font-size:12px;font-weight:700}
 .totalStrip b{font-size:14px}
-.save{width:100%;margin-top:11px;background:linear-gradient(145deg,#0a5c42,#043d2e);color:#fff;border-radius:99px;padding:12px;font-weight:900;font-size:14px;box-shadow:0 10px 22px #064e3b33}
+.save{display:block;width:100%;min-height:42px;margin-top:10px;background:linear-gradient(145deg,#0a5c42,#043d2e);color:#fff;border-radius:11px;padding:10px 13px;font-weight:800;font-size:13.5px;text-align:center}
 .danger{background:#fff1f2;color:#be123c;box-shadow:none}
-.rowBtns{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rowBtns button{border-radius:13px;padding:11px;font-weight:900}
-.login{min-height:100dvh;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 22px);max-width:520px;margin:auto}
+.rowBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rowBtns button{min-height:40px;border-radius:11px;padding:8px 11px;font-weight:700;font-size:13px}
+.login{min-height:100dvh;padding:calc(env(safe-area-inset-top) + 10px) 11px calc(env(safe-area-inset-bottom) + 22px);max-width:520px;margin:auto}
 .loginCard{width:100%}
-.who{text-align:center;margin:6px 0 12px}.who h2{font-family:Georgia,serif;font-size:24px;color:#064e3b;margin:0}
-.who p{color:#718a7e;font-size:13px;margin:7px 0 0}
-.roleSwipe{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:2px 14px 6px}
+.who{text-align:center;margin:6px 0 10px}.who h2{font-family:Georgia,serif;font-size:20px;color:#064e3b;margin:0}
+.who p{color:#718a7e;font-size:12.5px;margin:5px 0 0}
+.roleSwipe{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 14px;margin:0 -11px;padding:2px 14px 6px}
 .roleSwipe::-webkit-scrollbar{display:none}
-.roleCard{min-width:82%;scroll-snap-align:center;border-radius:18px;padding:20px 16px 18px;text-align:center;background:#eef4ff;border:1.5px solid #dbe7fb;color:#12352a}
+.roleCard{min-width:82%;scroll-snap-align:center;border-radius:16px;padding:14px 12px;text-align:center;background:#eef4ff;border:1.5px solid #dbe7fb;color:#12352a}
 .roleCard.on{background:linear-gradient(160deg,#064e3b,#043d2e);border-color:#d9ae3f;color:#fff;box-shadow:0 16px 34px #064e3b38}
-.roleIcon{width:54px;height:54px;border-radius:50%;margin:0 auto;display:grid;place-items:center;border:2px solid #d9ae3f;background:#0a5c42;color:#fff}
+.roleIcon{width:44px;height:44px;border-radius:50%;margin:0 auto;display:grid;place-items:center;border:2px solid #d9ae3f;background:#0a5c42;color:#fff}
 .roleCard:not(.on) .roleIcon{background:#fff;color:#2563eb;border-color:#c9dcfb}
-.roleIcon svg{width:27px;height:27px}
-.roleCard b{display:block;font-family:Georgia,serif;font-size:23px;letter-spacing:.06em;margin-top:12px}
+.roleIcon svg{width:22px;height:22px}
+.roleCard b{display:block;font-family:Georgia,serif;font-size:20px;letter-spacing:.06em;margin-top:9px}
 .roleCard .roleSub{display:block;color:#f0d48a;font-weight:900;margin-top:5px}
 .roleCard:not(.on) .roleSub{color:#2563eb}
-.roleList{display:inline-block;text-align:left;margin-top:11px;font-size:12px;line-height:1.75}
+.roleList{display:inline-block;text-align:left;margin-top:9px;font-size:12px;line-height:1.6}
 .roleList span{display:block}.roleList i{color:#2fbf71;font-style:normal;font-weight:900;margin-right:8px}
 .swipeHint{text-align:center;color:#064e3b;font-weight:900;margin-top:8px;font-size:13px}
 .roleDots{display:flex;justify-content:center;gap:6px;margin:9px 0 4px}.roleDots i{width:7px;height:7px;border-radius:99px;background:#b9d8c5}.roleDots i.on{width:20px;background:#064e3b}
@@ -133,28 +134,29 @@ input:focus,select:focus,textarea:focus{border-color:#0b6b4a;box-shadow:0 0 0 3p
 .authLink{text-align:center;margin-top:16px;font-size:13px;color:#315f4e}.authLink button{color:#064e3b;font-weight:900;padding:2px}
 .authLink.blue button{color:#2563eb}
 .authSeg{display:grid;grid-template-columns:1fr 1fr;background:#dff2e5;border-radius:99px;padding:4px}
-.authSeg button{border-radius:99px;padding:10px;font-weight:800;color:#5b7a6a}.authSeg button.on{background:#064e3b;color:#fff}
-.fieldLabel{font-size:11px;font-weight:900;letter-spacing:.08em;color:#315f4e;margin:15px 1px 6px;text-transform:uppercase}
-.infoCard{display:flex;gap:11px;align-items:center;background:#fff8df;border:1px solid #ecd28a;border-radius:16px;padding:13px;margin-top:17px;text-align:left}
+.authSeg button{border-radius:99px;min-height:38px;padding:8px 11px;font-weight:700;font-size:13px;color:#5b7a6a}.authSeg button.on{background:#064e3b;color:#fff}
+.fieldLabel{font-size:11px;font-weight:800;letter-spacing:.4px;color:#718a7e;margin:10px 0 4px;text-transform:uppercase}
+.infoCard{display:flex;gap:9px;align-items:center;background:#fff8df;border:1px solid #ecd28a;border-radius:13px;padding:10px;margin-top:12px;text-align:left}
 .infoCard b{color:#064e3b;font-size:13px}.infoCard span{display:block;color:#718a7e;font-size:12px;margin-top:2px}
-.warnCard{display:flex;gap:11px;align-items:center;background:#fff4e0;border:1px solid #f0d9a8;border-radius:16px;padding:13px;margin-top:15px;text-align:left}
+.warnCard{display:flex;gap:9px;align-items:center;background:#fff4e0;border:1px solid #f0d9a8;border-radius:13px;padding:10px;margin-top:12px;text-align:left}
 .warnCard b{font-size:13px}.warnCard span{display:block;color:#718a7e;font-size:12px;margin-top:2px}
-.welcome{text-align:center;margin:10px 0 16px}.welcome img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #d9ae3f}
-.welcome h2{font-family:Georgia,serif;font-size:23px;color:#064e3b;margin:9px 0 0}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;background:#043d2e;color:#fff;padding:11px 15px;border-radius:99px;z-index:80;font-weight:800;box-shadow:0 12px 30px #0004;max-width:92%;text-align:center}
-.userRow{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8ecdf;border-radius:13px;padding:8px 10px;margin-bottom:7px}
-.avatar{width:34px;height:34px;border-radius:50%;background:#064e3b;color:#fff;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
-.userRow main{flex:1;min-width:0}.userRow span{display:block;font-size:12px;color:#718a7e}
-.mini{padding:7px 11px;border-radius:99px;background:#e5f5eb;color:#064e3b;font-weight:900;font-size:12px}.mini.red{background:#fff1f2;color:#be123c}
+.welcome{text-align:center;margin:8px 0 12px}.welcome img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid #d9ae3f}
+.welcome h2{font-family:Georgia,serif;font-size:20px;color:#064e3b;margin:7px 0 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 80px);background:#043d2e;color:#fff;padding:9px 14px;border-radius:99px;z-index:80;font-size:14px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.25);max-width:90%;text-align:center}
+.userRow{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #d8ecdf;border-radius:13px;padding:10px;margin-bottom:8px;box-shadow:0 2px 10px rgba(60,80,50,.07)}
+.avatar{width:32px;height:32px;font-size:14px;border-radius:50%;background:#064e3b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto;line-height:1}
+.userRow main{flex:1;min-width:0}.userRow span{display:block;font-size:11.5px;color:#718a7e;margin-top:1px}
+.mini{min-height:30px;padding:4px 12px;border-radius:99px;background:#e5f5eb;color:#064e3b;font-weight:800;font-size:11.5px}.mini.red{background:#fff1f2;color:#be123c}
 .reportGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.syncChip{display:flex;align-items:center;gap:7px;width:100%;min-height:32px;text-align:left;background:#eef8f1;border:1px solid #cfe5d6;border-radius:99px;padding:5px 13px;font-size:11.5px;font-weight:700;color:#315f4e;margin:0 0 8px}.syncChip i{width:8px;height:8px;border-radius:50%;background:#b9d8c5;flex:0 0 auto}.syncChip.on i{background:#22b573}.syncChip span{flex:1}.syncRow{display:flex;align-items:center;gap:9px}.syncRow main{flex:1}.switch{width:46px;height:27px;border-radius:99px;background:#cfe5d6;position:relative;flex:0 0 auto}.switch:after{content:'';position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s}.switch.on{background:#0b6b4a}.switch.on:after{left:22px}
 .version{text-align:center;color:#8aa79a;font-size:11px;margin:18px}
-.openingCard{width:100%;text-align:left;background:#fff;border:1px solid #ecd28a;border-radius:14px;padding:10px;box-shadow:0 4px 12px #064e3b0d;color:#12352a;margin-top:8px}
-.openingCard small{color:#648173;font-weight:800;font-size:12px}.openingCard .amt{font-size:17px;font-weight:900;margin-top:4px;color:#064e3b}
+.openingCard{width:100%;text-align:left;background:#fff;border:1px solid #ecd28a;border-radius:13px;padding:10px;display:flex;align-items:center;gap:9px;box-shadow:0 2px 10px rgba(60,80,50,.07);color:#12352a;margin-top:8px}
+.openingCard small{color:#648173;font-weight:800;font-size:12px}.openingCard .amt{font-size:16px;font-weight:900;margin-top:4px;color:#064e3b}
 .openingCard .sub{font-size:11px;color:#718a7e;margin-top:3px;line-height:1.45}
-@media(max-width:360px){.brand h1{font-size:19px}.hero .big{font-size:27px}.card .amt{font-size:16px}.cat{font-size:12px;padding:7px 8px}}
+@media(max-width:360px){.brand h1{font-size:18px}.hero .big{font-size:25px}.card .amt{font-size:15px}.cat{font-size:10px;padding:7px 1px 6px}}
 </style></head><body><div id="root"></div>
 <script>
-const APP_VERSION=7,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
+const APP_VERSION=9,MAX_ADMINS=3,KEY='dawaPharmacy.v1',SES='dawaPharmacy.session';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN'),today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -177,9 +179,9 @@ if((!state.users.length)&&bs&&Array.isArray(bs.users)&&bs.users.length){state=Ob
 if(!session?.id&&bSes?.id){session=bSes;changed=true}
 if(session?.id&&me()){store.set(SES,JSON.stringify(session));cookieSet('dawaSession',session.id);if(changed||authMode!=='login')render();else render()}
 else if(changed){authMode=state.users.length?'login':'role';render()}}
-function defaults(){return{users:[],entries:[],requests:[],accountRequests:[],opening:{date:'',cash:0,upi:0,salesCredit:0,purchaseCredit:0,salesSettledCash:0,salesSettledUpi:0,purchaseSettledCash:0,purchaseSettledUpi:0,note:'',updatedBy:'',updatedAt:''},categories:[{name:'Medicine',icon:'pill',cls:'g1'},{name:'Supplements',icon:'leaf',cls:'g6'},{name:'Cosmetics',icon:'spark',cls:'g5'},{name:'Others',icon:'box',cls:'g4'}],audit:[]}}
+function defaults(){return{users:[],entries:[],requests:[],accountRequests:[],opening:{date:'',cash:0,upi:0,salesCredit:0,purchaseCredit:0,salesSettledCash:0,salesSettledUpi:0,purchaseSettledCash:0,purchaseSettledUpi:0,note:'',updatedBy:'',updatedAt:''},sync:{auto:true,connected:false,email:'',lastSync:0,updatedAt:0},categories:[{name:'Medicine',icon:'pill',cls:'g1'},{name:'Supplements',icon:'leaf',cls:'g6'},{name:'Cosmetics',icon:'spark',cls:'g5'},{name:'Others',icon:'box',cls:'g4'}],audit:[]}}
 function load(){try{let s=JSON.parse(store.get(KEY));return s&&Array.isArray(s.users)?Object.assign(defaults(),s):defaults()}catch(e){return defaults()}}
-function save(){let ok=store.set(KEY,JSON.stringify(state));idbSet('state',state);if(!ok)toast('Storage is blocked in this browser. Open the app in Safari and Add to Home Screen so your login and data stay saved.')}
+function save(){state.sync=Object.assign({auto:true,connected:false,email:'',lastSync:0,updatedAt:0},state.sync||{});state.sync.updatedAt=Date.now();let ok=store.set(KEY,JSON.stringify(state));idbSet('state',state);scheduleDriveSync();if(!ok)toast('Storage is blocked in this browser. Open the app in Safari and Add to Home Screen so your login and data stay saved.')}
 async function hash(x){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dawa:'+x));return[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 function me(){return state.users.find(u=>u.id===session?.id&&!u.disabled)}
 function isAdmin(){return me()?.role==='admin'}
@@ -218,7 +220,7 @@ $('#root').innerHTML=`<main id="app"><header class="top"><img class="logo" src="
 <button class="iconbtn" onclick="logout()" aria-label="Logout">${icon('lock')}</button></header><div class="goldline"></div>
 ${tab==='home'?homeView():tab==='ledger'?ledgerView():tab==='reports'?reportView():usersView()}
 <div class="version">DAWA Pharmacy v${APP_VERSION} • Health ✦ Beauty ✦ Care</div></main>
-<nav class="nav"><button class="${tab==='home'?'on':''}" onclick="go('home')"><i></i>Home</button><button class="${tab==='ledger'&&filter!=='credit'?'on':''}" onclick="filter='all';go('ledger')"><i></i>Ledger</button><button class="plus" onclick="openPlus()" aria-label="Add">+</button><button class="${tab==='ledger'&&filter==='credit'?'on':''}" onclick="filter='credit';go('ledger')"><i></i>Credit</button><button class="${tab==='reports'?'on':''}" onclick="go('reports')"><i></i>Reports</button></nav>`;
+<nav class="nav"><button class="${tab==='home'?'on':''}" onclick="go('home')"><span class="nic">${icon('home')}</span>Home</button><button class="${tab==='ledger'&&filter!=='credit'?'on':''}" onclick="filter='all';go('ledger')"><span class="nic">${icon('list')}</span>Ledger</button><button class="plus" onclick="openPlus()" aria-label="Add">+</button><button class="${tab==='ledger'&&filter==='credit'?'on':''}" onclick="filter='credit';go('ledger')"><span class="nic">${icon('clock')}</span>Credit</button><button class="${tab==='reports'?'on':''}" onclick="go('reports')"><span class="nic">${icon('report')}</span>Reports</button></nav>`;
 let hw=$('#heroWrap');if(hw&&hw.children[heroPage]){hw.scrollLeft=hw.children[heroPage].offsetLeft-14;hw.onscroll=()=>{let w=hw.children[0].offsetWidth+9;heroPage=Math.max(0,Math.min(2,Math.round(hw.scrollLeft/w)));document.querySelectorAll('.dots i').forEach((d,i)=>d.className=i===heroPage?'on':'')}}
 if(u.role==='partner'&&u.restricted&&!sessionStorage.getItem('dawaRestrictedShown')){sessionStorage.setItem('dawaRestrictedShown','1');restrictedPopup(u)}
 let unseen=state.requests.find(r=>r.byId===u.id&&r.status!=='pending'&&!r.seenByPartner);if(unseen){unseen.seenByPartner=true;save();requestResultPopup(unseen)}}
@@ -226,7 +228,7 @@ let unseen=state.requests.find(r=>r.byId===u.id&&r.status!=='pending'&&!r.seenBy
 function go(t){tab=t;render();scrollTo(0,0)}
 function homeView(){let m=today().slice(0,7),t=totals(monthEntries(m)),b=balances(),todaySales=state.entries.filter(e=>e.date===today()&&e.kind==='income').reduce((a,e)=>a+e.total,0);
 let creditCard=(label,ic,cls,val)=>`<div class="card"><div class="cardHead">${tile(ic,cls)}<small>${label}</small></div><div class="amt">${money(val)}</div></div>`;
-return `<section class="heroWrap" id="heroWrap">
+return `${syncChip()}<section class="heroWrap" id="heroWrap">
 <div class="hero"><div class="heroTop"><small>Today sales • All counters</small><span class="onTrack">On track</span></div><div class="big">${money(todaySales)}</div>
 <div class="heroGrid"><div><span>Income</span><b>${shortMoney(t.inc)}</b></div><div><span>Expense</span><b>${shortMoney(t.exp)}</b></div><div><span>Profit</span><b class="gold">${money(t.profit)}</b></div></div></div>
 <div class="hero white"><div class="heroTop"><small>Daily sales • Last 7 days</small><span class="avgPill">Avg ${shortMoney(state.entries.filter(e=>e.kind==='income'&&e.date>=new Date(Date.now()-6*864e5).toISOString().slice(0,10)).reduce((a,e)=>a+e.total,0)/7)}</span></div><div class="widgetToday">Today ${money(todaySales)}</div>${barsView()}</div>
@@ -239,7 +241,7 @@ ${openingCard()}
 
 function barsView(){let days=[...Array(7)].map((_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);let ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return{ds,label:d.toLocaleDateString('en-IN',{weekday:'narrow'}),v:state.entries.filter(e=>e.date===ds&&e.kind==='income').reduce((a,e)=>a+e.total,0)}});
 let max=Math.max(...days.map(d=>d.v),1),avg=days.reduce((a,d)=>a+d.v,0)/7;
-return `<div class="barsWrap"><div class="avgLine" style="bottom:${22+Math.min(60,avg/max*60)}px"><span>avg</span></div><div class="bars">${days.map((d,i)=>`<div class="barCol"><div class="bar ${i===6?'today':d.v===max&&d.v?'max':''}" style="height:${Math.max(6,d.v/max*60)}px" onclick="dayView('${d.ds}')"></div>${d.label}</div>`).join('')}</div></div>`}
+return `<div class="barsWrap"><div class="avgLine" style="bottom:${22+Math.min(46,avg/max*46)}px"><span>avg</span></div><div class="bars">${days.map((d,i)=>`<div class="barCol"><div class="bar ${i===6?'today':d.v===max&&d.v?'max':''}" style="height:${Math.max(6,d.v/max*46)}px" onclick="dayView('${d.ds}')"></div>${d.label}</div>`).join('')}</div></div>`}
 
 function shiftCal(n){let [y,m]=calMonth.split('-').map(Number),d=new Date(y,m-1+n,1);calMonth=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');heroPage=2;render()}
 function calendarView(m){let [y,mo]=m.split('-').map(Number),first=new Date(y,mo-1,1),days=new Date(y,mo,0).getDate(),cells=['M','T','W','T','F','S','S'].map(x=>`<div class="head">${x}</div>`);
@@ -269,11 +271,11 @@ return `<div class="secHead"><h2>Users & Access</h2><button class="pillbtn" oncl
 <p style="color:#648173;font-size:13px">Admin login is limited to a maximum of 3 people (${approvedAdmins().length}/3 approved${pendingAdminRequests().length?`, ${pendingAdminRequests().length} waiting`:''}). Partners can view reports only. A partner entry appears in the ledger only after admin approval.</p>
 ${state.users.map(x=>`<div class="userRow"><span class="avatar">${esc(x.name[0]||'?')}</span><main><b>${esc(x.name)}</b><span>@${esc(x.username)}${x.email?' • '+esc(x.email):''} • ${x.role==='admin'?'Admin • Full control':'Partner • Reports only'}${x.disabled?' • Disabled':''}${x.restricted?` • Restricted by ${esc(x.restrictedBy)}`:''}</span></main>
 ${x.id!==u.id?`${x.role==='partner'?`<button class="mini" onclick="toggleRestrict('${x.id}')">${x.restricted?'Allow':'Restrict'}</button>`:''}<button class="mini red" onclick="toggleDisable('${x.id}')">${x.disabled?'Enable':'Disable'}</button>`:''}</div>`).join('')}
-<div class="secHead"><h2>Settings & Backup</h2></div><div class="card"><div class="rowBtns"><button class="ghost" onclick="exportData()">Export Backup</button><button class="ghost" onclick="document.getElementById('imp').click()">Import Backup</button></div>
-<input id="imp" type="file" accept="application/json" hidden onchange="importData(this)"><p style="color:#648173;font-size:13px">Data is stored in this phone/browser. Export a backup regularly. Secure multi-phone sync requires a separate backend setup.</p></div>
+<div class="secHead"><h2>Auto Sync & Backup</h2></div><div class="card"><div class="syncRow"><main><b style="font-size:13px">Auto Sync</b><div class="sub" id="syncStatus">${esc(syncStatusText())}</div></main><button class="switch ${state.sync?.auto!==false?'on':''}" onclick="toggleAutoSync()" aria-label="Auto Sync"></button></div><div class="rowBtns" style="margin-top:10px"><button class="ghost" onclick="driveConnect()">${state.sync?.connected?'Sync Now':'Connect Google Drive'}</button><button class="ghost" onclick="driveDisconnect()">Disconnect</button></div><p style="color:#648173;font-size:12px;line-height:1.5">When Auto Sync is on, every entry is backed up to Google Drive automatically and newer data is loaded when the app opens. To see the same data on another phone, connect the <b>same Google account</b> there. Keep that Google account private — anyone signed in to it can access the backup.</p><div class="rowBtns"><button class="ghost" onclick="exportData()">Export Backup</button><button class="ghost" onclick="document.getElementById('imp').click()">Import Backup</button></div>
+<input id="imp" type="file" accept="application/json" hidden onchange="importData(this)"><p style="color:#648173;font-size:12px">Export Backup is an extra manual copy you can keep anywhere.</p></div>
 <div class="secHead"><h2>History</h2></div><div class="txList">${state.audit.slice(0,20).map(a=>`<div class="tx">${tile('clock','g6')}<span class="txMain"><b>${esc(a.action)}</b><span>${esc(a.detail)} • ${esc(a.by)}</span></span></div>`).join('')||'<div class="empty">No history yet.</div>'}</div>`}
 function openingCard(){let o=opening(),total=(+o.cash||0)+(+o.upi||0),set=total||+o.salesCredit||+o.purchaseCredit;
-return `<button class="openingCard" onclick="${isAdmin()?'openOpeningForm()':'openingView()'}"><small>Opening Balance ${o.date?'• '+fmtDate(o.date):''}</small><div class="amt">${money(total)}</div><div class="sub">Cash ${money(o.cash)} • UPI ${money(o.upi)}<br>Sales Credit pending ${money(Math.max(0,(+o.salesCredit||0)-(+o.salesSettledCash||0)-(+o.salesSettledUpi||0)))} • Purchase Credit pending ${money(Math.max(0,(+o.purchaseCredit||0)-(+o.purchaseSettledCash||0)-(+o.purchaseSettledUpi||0)))}${o.note?' • '+esc(o.note):''}</div><div class="sub" style="color:#0b6b4a;font-weight:900">${isAdmin()?(set?'Tap to edit':'Tap to add the opening balance'):'Opening balance for the existing business'}</div></button>`}
+return `<button class="openingCard" onclick="${isAdmin()?'openOpeningForm()':'openingView()'}"><span style="flex:1;min-width:0"><small>Opening Balance ${o.date?'• '+fmtDate(o.date):''}</small><div class="sub">Cash ${money(o.cash)} • UPI ${money(o.upi)} • Sales Credit pending ${money(Math.max(0,(+o.salesCredit||0)-(+o.salesSettledCash||0)-(+o.salesSettledUpi||0)))} • Purchase Credit pending ${money(Math.max(0,(+o.purchaseCredit||0)-(+o.purchaseSettledCash||0)-(+o.purchaseSettledUpi||0)))}</div></span><span class="amt">${money(total)}</span><span style="color:#0b6b4a;font-weight:900">›</span></button>`}
 function openingView(){let o=opening();sheet(`<div class="sheetHead"><h2>Opening Balance</h2><button class="x" onclick="closeSheet()">×</button></div><div class="card"><small>${o.date?fmtDate(o.date):'Opening'}</small><div class="amt">${money((+o.cash||0)+(+o.upi||0))}</div><div class="sub">Cash ${money(o.cash)} • UPI ${money(o.upi)}<br>Sales Credit pending ${money(Math.max(0,(+o.salesCredit||0)-(+o.salesSettledCash||0)-(+o.salesSettledUpi||0)))} • Purchase Credit pending ${money(Math.max(0,(+o.purchaseCredit||0)-(+o.purchaseSettledCash||0)-(+o.purchaseSettledUpi||0)))}</div></div>`)}
 function openOpeningForm(){if(!isAdmin())return openingView();let o=opening();
 sheet(`<div class="sheetHead"><h2>Opening Balance</h2><button class="x" onclick="closeSheet()">×</button></div>
@@ -457,6 +459,48 @@ function exportData(){download('dawa-pharmacy-backup.json',JSON.stringify(state,
 function importData(input){let f=input.files[0];if(!f)return;f.text().then(t=>{let s=JSON.parse(t);if(!Array.isArray(s.users)||!Array.isArray(s.entries))throw 0;if(!confirm('Replace the current data with this backup?'))return;state=Object.assign(defaults(),s);if(!me())clearSession();authMode=state.users.length?'login':'role';save();render();toast('Backup imported ✓')}).catch(()=>toast('This backup file is not valid.'))}
 function downloadReport(){let rows=[['Date','Type','Category','Party','Cash','UPI','Total','Status'],...monthEntries(reportMonth).map(e=>[e.date,e.type,e.category||'',e.party||'',e.cash,e.upi,e.total,e.status])];
 download(`dawa-report-${reportMonth}.csv`,rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv')}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=6').catch(()=>{});
-render();restoreFromBackup();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=9').catch(()=>{});
+
+/* Google Drive Auto Sync (same pattern as Expenses Tracker) */
+const DRIVE_FILE='dawa-pharmacy.json',CLIENT_ID='79823977509-rs1ch1o0stghjrlhf73nnto3s4muk7s4.apps.googleusercontent.com';
+let driveToken=store.get(KEY+'.driveToken')||'',driveTokenExp=+(store.get(KEY+'.driveTokenExp')||0),driveFileId=store.get(KEY+'.driveFileId')||'',driveBusy=false,driveTimer=null,driveMsg='';
+function syncCfg(){state.sync=Object.assign({auto:true,connected:false,email:'',lastSync:0,updatedAt:0},state.sync||{});return state.sync}
+function syncStatusText(){let c=syncCfg();if(driveMsg)return driveMsg;if(!c.connected)return'Not connected — connect Google Drive to start Auto Sync.';return'Connected'+(c.email?' • '+c.email:'')+(c.lastSync?' • Last synced '+new Date(c.lastSync).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'')}
+function syncChip(){let c=syncCfg();return `<button class="syncChip ${c.connected?'on':''}" onclick="go('users')"><i></i><span>${c.connected?'Auto Sync '+(c.auto?'on':'off')+(c.lastSync?' • Synced '+new Date(c.lastSync).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}):''):'Auto Sync not connected — tap to connect Google Drive'}</span><b>›</b></button>`}
+function setSyncMsg(m){driveMsg=m;let el=document.getElementById('syncStatus');if(el)el.textContent=m}
+function toggleAutoSync(){let c=syncCfg();c.auto=!c.auto;store.set(KEY,JSON.stringify(state));idbSet('state',state);render();toast('Auto Sync '+(c.auto?'on':'off'));if(c.auto&&c.connected)drivePull().catch(e=>setSyncMsg('Sync failed — '+e.message))}
+function driveHeaders(){return{Authorization:'Bearer '+driveToken}}
+function driveTokenFresh(){return!!driveToken&&driveTokenExp>Date.now()+60000}
+function driveSetToken(r){driveToken=r.access_token;driveTokenExp=Date.now()+((r.expires_in||3600)*1000);store.set(KEY+'.driveToken',driveToken);store.set(KEY+'.driveTokenExp',String(driveTokenExp));let c=syncCfg();c.connected=true;store.set(KEY,JSON.stringify(state));
+fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:driveHeaders()}).then(x=>x.ok?x.json():null).then(j=>{if(j?.email){syncCfg().email=j.email;store.set(KEY,JSON.stringify(state));if(tab==='users')render()}}).catch(()=>{})}
+function driveRequestToken(silent){return new Promise(res=>{if(!window.google?.accounts)return res(false);let done=false,f=v=>{if(!done){done=true;res(v)}};setTimeout(()=>f(false),silent?9000:120000);
+try{let client=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:'openid email https://www.googleapis.com/auth/drive.appdata',callback:r=>{if(r?.access_token){driveSetToken(r);f(true)}else f(false)},error_callback:()=>f(false)});
+let opts=silent?{prompt:'none'}:{prompt:syncCfg().connected?'':'consent select_account'};if(syncCfg().email)opts.hint=syncCfg().email;client.requestAccessToken(opts)}catch(e){f(false)}})}
+async function driveEnsure(){if(driveTokenFresh())return true;if(!syncCfg().connected)return false;return await driveRequestToken(true)&&driveTokenFresh()}
+async function driveFind(){let q=encodeURIComponent("name='"+DRIVE_FILE+"' and trashed=false");let r=await fetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+q+'&fields=files(id,modifiedTime)',{headers:driveHeaders()});if(!r.ok)throw new Error('Drive list failed ('+r.status+')');let j=await r.json();return(j.files&&j.files[0])||null}
+async function driveUpload(){if(driveBusy||!syncCfg().auto)return;if(!state.users.length)return;if(!driveTokenFresh()&&!(await driveEnsure())){setSyncMsg('Auto Sync will resume on the next tap — data is safe on this phone.');return}
+driveBusy=true;setSyncMsg('Syncing to Google Drive…');
+try{let payload=JSON.stringify({updatedAt:syncCfg().updatedAt||Date.now(),state});let meta=driveFileId?{name:DRIVE_FILE}:{name:DRIVE_FILE,parents:['appDataFolder']};
+let form=new FormData();form.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));form.append('file',new Blob([payload],{type:'application/json'}));
+let r=await fetch('https://www.googleapis.com/upload/drive/v3/files'+(driveFileId?'/'+driveFileId:'')+'?uploadType=multipart',{method:driveFileId?'PATCH':'POST',headers:driveHeaders(),body:form});
+if(!r.ok&&(r.status===403||r.status===404)&&driveFileId){driveFileId='';store.del(KEY+'.driveFileId');return driveBusy=false,driveUpload()}
+if(!r.ok)throw new Error('Drive upload failed ('+r.status+')');let j=await r.json();if(j.id){driveFileId=j.id;store.set(KEY+'.driveFileId',j.id)}
+syncCfg().lastSync=Date.now();driveMsg='';store.set(KEY,JSON.stringify(state));idbSet('state',state);setSyncMsg(syncStatusText());if(tab==='home'||tab==='users')render()}
+catch(e){setSyncMsg('Sync failed — data is safe on this phone. '+e.message)}driveBusy=false}
+function scheduleDriveSync(){let c=syncCfg();if(!c.connected||!c.auto)return;clearTimeout(driveTimer);driveTimer=setTimeout(()=>driveUpload().catch(()=>{}),2500)}
+async function drivePull(){if(!driveTokenFresh()&&!(await driveEnsure())){setSyncMsg('Tap Sync Now to reconnect Google Drive.');return}
+setSyncMsg('Checking Google Drive…');let f=await driveFind();if(!f)return driveUpload();driveFileId=f.id;store.set(KEY+'.driveFileId',f.id);
+let r=await fetch('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media',{headers:driveHeaders()});if(!r.ok)throw new Error('Drive download failed ('+r.status+')');let j=await r.json();
+if(j?.state&&Array.isArray(j.state.users)&&j.state.users.length&&(j.updatedAt||0)>(syncCfg().updatedAt||0)){
+if(state.users.length&&!confirm('Newer DAWA data found in Google Drive. Load it on this phone?')){setSyncMsg('Drive copy not loaded.');return}
+let keepSync=syncCfg();state=Object.assign(defaults(),j.state);state.sync=Object.assign({},state.sync||{},keepSync,{connected:true,lastSync:Date.now()});
+store.set(KEY,JSON.stringify(state));idbSet('state',state);if(!me())clearSession();authMode=state.users.length?'login':'role';driveMsg='';render();toast('Loaded newer data from Google Drive ✓');return}
+driveMsg='';syncCfg().lastSync=Date.now();store.set(KEY,JSON.stringify(state));setSyncMsg(syncStatusText());driveUpload()}
+function driveConnect(){if(!window.google?.accounts)return toast('Google sign-in is still loading — try again in a moment.');
+if(driveTokenFresh())return drivePull().catch(e=>setSyncMsg('Sync failed — '+e.message));
+driveRequestToken(false).then(ok=>{if(ok){render();drivePull().catch(e=>setSyncMsg('Sync failed — '+e.message))}else toast('Google sign-in was cancelled.')})}
+function driveDisconnect(){driveToken='';driveTokenExp=0;store.del(KEY+'.driveToken');store.del(KEY+'.driveTokenExp');syncCfg().connected=false;syncCfg().email='';driveMsg='';store.set(KEY,JSON.stringify(state));render();toast('Google Drive disconnected. The Drive copy stays in your Google account.')}
+document.addEventListener('click',()=>{if(syncCfg().connected&&syncCfg().auto&&!driveTokenFresh())driveEnsure().then(ok=>{if(ok)drivePull().catch(()=>{})})},{once:true});
+
+render();restoreFromBackup();if(syncCfg().connected&&syncCfg().auto)setTimeout(()=>drivePull().catch(()=>{}),1200);
 </script></body></html>
